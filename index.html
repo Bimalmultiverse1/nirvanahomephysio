@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nirvana Physiotherapy &amp; Acupuncture — Clinic &amp; Home Visits in Kathmandu</title>
+  <meta name="description" content="Evidence-informed physiotherapy, sterile acupuncture, and cupping therapy in Kathmandu. Calm clinic-based care in Lazimpat plus trusted home visit service across Kathmandu Valley.">
+  <meta property="og:title" content="Nirvana Physiotherapy &amp; Acupuncture">
+  <meta property="og:description" content="Physiotherapy, acupuncture, and cupping therapy — at our calm clinic sanctuary or comfortably in your home.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/hero-sanctuary.jpg">
+  <meta name="theme-color" content="#214E43">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23214E43'/%3E%3Cpath d='M32 14c-6 8-9 16-9 23a9 9 0 0 0 18 0c0-7-3-15-9-23z' fill='none' stroke='%23FBF9F5' stroke-width='2.6'/%3E%3Cpath d='M16 36c6 0 12 3 16 10 4-7 10-10 16-10-3 9-9 13-16 13s-13-4-16-13z' fill='none' stroke='%23FBF9F5' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalBusiness",
+    "name": "Nirvana Physiotherapy & Acupuncture",
+    "description": "Clinic-based and home-visit physiotherapy, acupuncture, and cupping therapy in Kathmandu, Nepal.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Lazimpat, Ward 2",
+      "addressLocality": "Kathmandu",
+      "postalCode": "44600",
+      "addressCountry": "NP"
+    },
+    "medicalSpecialty": ["Physiotherapy", "Acupuncture", "Cupping Therapy"],
+    "priceRange": "NPR 1000 - NPR 3000"
+  }
+  </script>
+</head>
+<body>
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Nirvana Physiotherapy and Acupuncture Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3c-3 4.2-4.5 8-4.5 11.2a4.5 4.5 0 0 0 9 0C16.5 11 15 7.2 12 3z"/>
+            <path d="M4.5 14c3 0 5.6 1.5 7.5 4.8 1.9-3.3 4.5-4.8 7.5-4.8-1.5 4.3-4.3 6.2-7.5 6.2S6 18.3 4.5 14z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Nirvana</span>
+          <span class="brand-sub">Physio &amp; Acupuncture</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#treatments">Treatments</a></li>
+          <li><a href="#home-visits">Home Visits</a></li>
+          <li><a href="#guide">Care Guide</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bookings-btn" id="openBookingsBtn" aria-label="View my saved bookings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span>My Bookings</span>
+          <span class="badge-count" id="bookingsBadge" data-zero="true"></span>
+        </button>
+        <a href="#booking" class="btn btn-primary btn-sm">Book Session</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#treatments">Treatments &amp; Pricing</a>
+    <a href="#finder">Therapy Finder</a>
+    <a href="#home-visits">Home Visit Service</a>
+    <a href="#guide">Before &amp; After Care</a>
+    <a href="#team">Our Specialists</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact &amp; Map</a>
+    <div class="mobile-cta">
+      <a href="#booking" class="btn btn-primary btn-block">Book an Appointment</a>
+      <button type="button" class="btn btn-secondary btn-block" id="mobileBookingsBtn">My Saved Bookings</button>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Kathmandu Clinic &amp; Home Care</span>
+          <h1>Movement, balance, and <em>quiet relief</em> — at our clinic or your home.</h1>
+          <p class="hero-lead">
+            Nirvana Physiotherapy and Acupuncture brings together orthopedic rehabilitation, sterile acupuncture, and glass cupping therapy under one calm roof in Lazimpat — and straight to your doorstep across Kathmandu Valley.
+          </p>
+          <div class="hero-ctas">
+            <a href="#booking" class="btn btn-primary" id="heroBookBtn">Book an Appointment</a>
+            <a href="#home-visits" class="btn btn-secondary">Explore Home Visits</a>
+          </div>
+          <div class="hero-facts">
+            <div class="hero-fact">
+              <strong>Clinic &amp; Home</strong>
+              <span>Full sterile portable kit brought to your living room</span>
+            </div>
+            <div class="hero-fact">
+              <strong>From Rs. 1,000</strong>
+              <span>Clear NPR rates — pay after your session</span>
+            </div>
+            <div class="hero-fact">
+              <strong>Sun – Fri, 7–7</strong>
+              <span>Plus Saturday emergency home visits</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img src="assets/images/hero-sanctuary.jpg" alt="Sunlit, calm interior of Nirvana Physiotherapy and Acupuncture clinic with linen treatment table and natural wood" width="1344" height="756">
+          </div>
+          <div class="hero-care-bar" aria-label="Quick care mode switcher">
+            <div class="care-toggle-mini" role="group" aria-label="Choose clinic or home care">
+              <button type="button" class="active" data-hero-mode="clinic">At Clinic</button>
+              <button type="button" data-hero-mode="home">At Your Home</button>
+            </div>
+            <div class="care-bar-detail" id="heroCareDetail">
+              Lazimpat sanctuary · Starting <strong>Rs. 1,000</strong>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="heroQuickBookBtn">Book this mode →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Treatments & Transparent Pricing -->
+    <section class="section section-alt" id="treatments">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Therapies &amp; Rates</span>
+          <h2>Thoughtful care tailored to joints, nerves, and tight fascia.</h2>
+          <p>Switch between Clinic Visit and Home Visit rates below. Every session begins with a calm one-on-one assessment and ends with clear home guidance.</p>
+        </div>
+
+        <div class="treatments-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="Filter treatments by category">
+            <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Therapies</button>
+            <button type="button" class="filter-tab" data-filter="physiotherapy" role="tab" aria-selected="false">Physiotherapy</button>
+            <button type="button" class="filter-tab" data-filter="acupuncture" role="tab" aria-selected="false">Acupuncture</button>
+            <button type="button" class="filter-tab" data-filter="cupping" role="tab" aria-selected="false">Cupping</button>
+            <button type="button" class="filter-tab" data-filter="combo" role="tab" aria-selected="false">Packages</button>
+          </div>
+          <div class="rate-switcher" role="group" aria-label="Switch displayed pricing mode">
+            <button type="button" class="active" data-rate-mode="clinic">Clinic Rates</button>
+            <button type="button" data-rate-mode="home">Home Visit Rates</button>
+          </div>
+        </div>
+
+        <div class="services-grid" id="servicesGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Therapy Finder -->
+    <section class="section" id="finder">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Quick Guidance</span>
+          <h2>Not sure whether you need physiotherapy, acupuncture, or cupping?</h2>
+          <p>Pick your main concern and preferred setting for an instant clinical starting point.</p>
+        </div>
+
+        <div class="finder-shell">
+          <div>
+            <strong style="font-size:0.9rem;color:var(--ink);">1. What would you like relief from?</strong>
+            <div class="finder-options" id="finderConcerns" role="group" aria-label="Select primary concern"></div>
+
+            <div class="finder-mode-row">
+              <span>2. Preferred setting:</span>
+              <div class="care-toggle-mini" role="group" aria-label="Preferred care location">
+                <button type="button" class="active" data-finder-mode="clinic">Visit Clinic</button>
+                <button type="button" data-finder-mode="home">Home Service</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="finder-result" id="finderResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Home Visit Service & Coverage Checker -->
+    <section class="section section-alt" id="home-visits">
+      <div class="container home-split">
+        <div class="home-photo-wrap">
+          <div class="home-photo">
+            <img src="assets/images/service-home-visit.jpg" alt="Physiotherapist visiting a smiling senior patient at home with a portable therapy bag in a sunlit living room" width="960" height="720">
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow">Doorstep Rehabilitation</span>
+          <h2 style="font-size:clamp(2rem,3.6vw,2.75rem);margin-bottom:0.85rem;">Full clinic expertise, delivered safely to your home.</h2>
+          <p style="color:var(--ink-muted);font-size:1.02rem;">
+            Ideal for post-surgical recovery, elderly mobility care, severe sciatica or acute back spasms, and busy schedules. Every therapist brings a freshly sanitized kit straight to your bedroom or living room.
+          </p>
+
+          <ul class="kit-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Sealed single-use acupuncture needles</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Sterilized glass &amp; disposable cupping kit</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Portable TENS &amp; electro-acupuncture unit</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Exercise bands, taping &amp; warm oils</span>
+            </li>
+          </ul>
+
+          <div class="coverage-box">
+            <label for="zoneCheckerSelect">Check Home Visit Travel Fee &amp; Arrival Time</label>
+            <select id="zoneCheckerSelect"></select>
+            <div class="coverage-result" id="coverageResult"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appointment Booking Engine -->
+    <section class="section" id="booking">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Instant Booking</span>
+          <h2>Reserve your clinic or home visit in under a minute.</h2>
+          <p>Choose your care mode, therapy, and live time slot. You will receive a booking reference, printable receipt, calendar invite (.ics), and one-click WhatsApp confirmation — with zero advance payment required.</p>
+        </div>
+
+        <div class="booking-layout">
+          <form class="booking-card" id="bookingForm" novalidate>
+            <!-- Step 1 -->
+            <div class="booking-step">
+              <div class="step-heading">
+                <span class="step-num">1</span>
+                <h3>Care Mode &amp; Treatment</h3>
+              </div>
+              <div class="mode-cards" role="radiogroup" aria-label="Choose care mode">
+                <button type="button" class="mode-card active" data-book-mode="clinic" aria-pressed="true">
+                  <strong>Clinic Visit</strong>
+                  <span>Lazimpat sanctuary · No travel fee</span>
+                </button>
+                <button type="button" class="mode-card" data-book-mode="home" aria-pressed="false">
+                  <strong>Home Visit Service</strong>
+                  <span>Therapist visits your address with full kit</span>
+                </button>
+              </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="bookingService">Select Therapy</label>
+                  <select id="bookingService" required></select>
+                </div>
+                <div class="field">
+                  <label for="bookingPractitioner">Preferred Specialist</label>
+                  <select id="bookingPractitioner"></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="booking-step">
+              <div class="step-heading">
+                <span class="step-num">2</span>
+                <h3>Date &amp; Available Time Slot</h3>
+              </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="bookingDate">Appointment Date</label>
+                  <input type="date" id="bookingDate" required>
+                  <span class="hint" id="dateHint">Clinic open Sun–Fri. Home visits available daily including Saturday.</span>
+                </div>
+                <div class="field">
+                  <label for="selectedSlotDisplay">Selected Time</label>
+                  <input type="text" id="selectedSlotDisplay" readonly placeholder="Pick a time below">
+                </div>
+              </div>
+              <div class="slots-wrap" id="slotsContainer" aria-live="polite"></div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="booking-step">
+              <div class="step-heading">
+                <span class="step-num">3</span>
+                <h3>Patient Details</h3>
+              </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="patientName">Full Name *</label>
+                  <input type="text" id="patientName" placeholder="e.g. Ramesh Maharjan" required autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="patientPhone">Phone / WhatsApp *</label>
+                  <input type="tel" id="patientPhone" placeholder="+977 98XXXXXXXX" required autocomplete="tel">
+                </div>
+              </div>
+              <div class="form-grid-2" style="margin-top:0.9rem;">
+                <div class="field">
+                  <label for="patientEmail">Email (optional)</label>
+                  <input type="email" id="patientEmail" placeholder="you@example.com" autocomplete="email">
+                </div>
+                <div class="field">
+                  <label for="patientAge">Age (optional)</label>
+                  <input type="number" id="patientAge" min="5" max="110" placeholder="e.g. 38">
+                </div>
+              </div>
+
+              <!-- Home Service Address Fields -->
+              <div class="home-fields" id="homeAddressFields" hidden>
+                <div class="field">
+                  <label for="bookingZone">Home Visit Area Zone *</label>
+                  <select id="bookingZone"></select>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="patientAddress">Street / Tole Address *</label>
+                    <input type="text" id="patientAddress" placeholder="House no., street, ward">
+                  </div>
+                  <div class="field">
+                    <label for="patientLandmark">Nearest Landmark</label>
+                    <input type="text" id="patientLandmark" placeholder="e.g. Near Bhatbhateni gate">
+                  </div>
+                </div>
+              </div>
+
+              <div class="field" style="margin-top:1rem;">
+                <label>Symptoms / Focus Areas (tap any that apply)</label>
+                <div class="symptom-chips" id="symptomChips">
+                  <button type="button" class="symptom-chip">Lower Back</button>
+                  <button type="button" class="symptom-chip">Neck &amp; Shoulder</button>
+                  <button type="button" class="symptom-chip">Knee / Joint</button>
+                  <button type="button" class="symptom-chip">Sciatica / Nerve</button>
+                  <button type="button" class="symptom-chip">Migraine / Stress</button>
+                  <button type="button" class="symptom-chip">Post-Surgery</button>
+                  <button type="button" class="symptom-chip">Sports Recovery</button>
+                </div>
+              </div>
+
+              <div class="field" style="margin-top:0.95rem;">
+                <label for="patientNotes">Additional Notes / Medical History</label>
+                <textarea id="patientNotes" placeholder="Mention recent injuries, blood thinners, pregnancy, pacemaker, or preferred floor/parking instructions."></textarea>
+              </div>
+            </div>
+
+            <div class="form-error" id="bookingError" role="alert"></div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="submitBookingBtn">
+              Confirm &amp; Reserve Appointment
+            </button>
+          </form>
+
+          <!-- Sticky Summary Card -->
+          <aside class="summary-card" aria-label="Booking cost summary">
+            <h3>Visit Summary</h3>
+            <p class="summary-sub">Transparent pricing in Nepali Rupees (NPR)</p>
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Care Mode</span>
+                <span id="sumMode">Clinic Visit</span>
+              </div>
+              <div class="summary-row">
+                <span>Therapy</span>
+                <span id="sumService">—</span>
+              </div>
+              <div class="summary-row">
+                <span>Duration</span>
+                <span id="sumDuration">—</span>
+              </div>
+              <div class="summary-row">
+                <span>Specialist</span>
+                <span id="sumPractitioner">First Available</span>
+              </div>
+              <div class="summary-row">
+                <span>Date &amp; Time</span>
+                <span id="sumDateTime">Select slot</span>
+              </div>
+              <div class="summary-row">
+                <span>Session Fee</span>
+                <span id="sumBaseFee">Rs. 0</span>
+              </div>
+              <div class="summary-row" id="sumTravelRow" hidden>
+                <span>Home Travel Fee</span>
+                <span id="sumTravelFee">Rs. 0</span>
+              </div>
+            </div>
+            <div class="summary-total">
+              <span>Estimated Total</span>
+              <strong id="sumTotal">Rs. 0</strong>
+            </div>
+            <p class="summary-note" id="sumPaymentNote">Pay after your session via Cash, eSewa, Khalti, or Bank QR.</p>
+            <ul class="summary-perks">
+              <li>• Free rescheduling up to 4 hours before visit</li>
+              <li>• Instant booking code + printable receipt</li>
+              <li>• 1-click Calendar (.ics) &amp; WhatsApp confirmation</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before & After Care Guide -->
+    <section class="section section-alt" id="guide">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="eyebrow">Patient Preparation</span>
+          <h2>Simple guidance before and after your session.</h2>
+          <p>Whether you are stepping into our sanctuary or preparing a calm corner at home, knowing what to expect helps your body relax faster.</p>
+        </div>
+
+        <div style="text-align:center;">
+          <div class="guide-tabs" role="tablist" aria-label="Preparation and aftercare guides">
+            <button type="button" class="guide-tab active" data-guide="clinic" role="tab" aria-selected="true">Clinic Visit Prep</button>
+            <button type="button" class="guide-tab" data-guide="home" role="tab" aria-selected="false">Home Visit Setup</button>
+            <button type="button" class="guide-tab" data-guide="aftercare" role="tab" aria-selected="false">Aftercare &amp; Cupping Marks</button>
+          </div>
+        </div>
+
+        <div class="guide-panel" id="guidePanel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Practitioners / Team -->
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Your Practitioners</span>
+          <h2>Experienced clinicians who take the time to listen.</h2>
+          <p>Both clinic and home-visit appointments are performed directly by qualified practitioners — never rushed, never delegated to untrained aides.</p>
+        </div>
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+    </section>
+
+    <!-- Patient Stories -->
+    <section class="section section-alt" id="stories">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Patient Reflections</span>
+          <h2>Recovery stories from clinic rooms and living rooms across Kathmandu.</h2>
+        </div>
+        <div class="stories-grid" id="storiesGrid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head centered">
+          <span class="eyebrow">Questions</span>
+          <h2>Answers before you book.</h2>
+        </div>
+        <div class="faq-search">
+          <label for="faqSearchInput" class="sr-only">Search frequently asked questions</label>
+          <input type="search" id="faqSearchInput" placeholder="Search questions (e.g., needles, cupping marks, home visit, payment)...">
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- Contact & Free OpenStreetMap -->
+    <section class="section section-alt" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow">Visit or Reach Out</span>
+          <h2 style="font-size:clamp(2rem,3.5vw,2.65rem);margin-bottom:0.85rem;">Calm care is one message away.</h2>
+          <p style="color:var(--ink-muted);margin-bottom:1.6rem;">Have a question about post-surgery precautions, elderly home care packages, or same-day availability? Call, message on WhatsApp, or leave us a note.</p>
+
+          <div class="contact-details" id="contactDetails"></div>
+
+          <div class="map-frame" aria-label="Clinic location map">
+            <iframe id="clinicMapFrame" title="Nirvana Physiotherapy and Acupuncture location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+
+        <form class="contact-form-card" id="contactForm" novalidate>
+          <h3>Send a Quick Message</h3>
+          <p style="font-size:0.9rem;color:var(--ink-muted);">Ask about symptoms, home-visit packages, or recurring rehab plans. Zero spam, ever.</p>
+          <div class="field">
+            <label for="contactName">Your Name *</label>
+            <input type="text" id="contactName" required placeholder="Full name">
+          </div>
+          <div class="field">
+            <label for="contactPhone">Phone or Email *</label>
+            <input type="text" id="contactPhone" required placeholder="+977 98... or email">
+          </div>
+          <div class="field">
+            <label for="contactMessage">How can we help? *</label>
+            <textarea id="contactMessage" rows="4" required placeholder="Briefly share your pain area or home visit question..."></textarea>
+          </div>
+          <div class="form-error" id="contactError" role="alert"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.7rem;">
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <a href="#" class="btn btn-whatsapp" id="contactWhatsappLink" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          </div>
+          <p style="font-size:0.8rem;color:var(--ink-subtle);" id="contactSuccessMsg" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3c-3 4.2-4.5 8-4.5 11.2a4.5 4.5 0 0 0 9 0C16.5 11 15 7.2 12 3z"/>
+                <path d="M4.5 14c3 0 5.6 1.5 7.5 4.8 1.9-3.3 4.5-4.8 7.5-4.8-1.5 4.3-4.3 6.2-7.5 6.2S6 18.3 4.5 14z"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Nirvana</span>
+              <span class="brand-sub">Physio &amp; Acupuncture</span>
+            </span>
+          </a>
+          <p>Restorative physiotherapy, sterile acupuncture, and cupping therapy — thoughtfully delivered inside our Lazimpat sanctuary and at homes across Kathmandu Valley.</p>
+        </div>
+
+        <div>
+          <h4>Therapies</h4>
+          <ul class="footer-links">
+            <li><a href="#treatments">Orthopedic Physiotherapy</a></li>
+            <li><a href="#treatments">Acupuncture &amp; Nerve Care</a></li>
+            <li><a href="#treatments">Fire &amp; Wet Cupping</a></li>
+            <li><a href="#treatments">Nirvana Triad Package</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home-visits">Home Visit Coverage</a></li>
+            <li><a href="#finder">Therapy Finder</a></li>
+            <li><a href="#guide">Before &amp; After Care</a></li>
+            <li><a href="#booking">Book Appointment</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Clinic &amp; Hours</h4>
+          <ul class="footer-links" id="footerContactList"></ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="yearNow">2026</span> Nirvana Physiotherapy &amp; Acupuncture · Hosted free on GitHub Pages.</span>
+        <button type="button" class="staff-link-btn" id="openStaffBtn">Clinic Staff Portal</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="#" class="wa-float" id="waFloatBtn" target="_blank" rel="noopener" aria-label="Chat with Nirvana Physiotherapy on WhatsApp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2zm5.79 14.12c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.23 1.6 1.99 1.1.98 2.02 1.29 2.31 1.43.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- Service Detail Modal -->
+  <div class="modal-backdrop" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" id="serviceModalCategory" style="margin-bottom:0.25rem;">Therapy</span>
+          <h3 id="serviceModalTitle">Treatment Details</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="serviceModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Booking Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom:0.25rem;color:var(--sage);">Appointment Reserved</span>
+          <h3 id="confirmModalTitle">We look forward to caring for you.</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="receiptPrintArea" class="receipt-box"></div>
+        <p class="no-print" style="font-size:0.86rem;color:var(--ink-muted);" id="confirmDispatchNote"></p>
+        <div class="confirm-actions">
+          <a href="#" class="btn btn-whatsapp btn-sm" id="confirmWhatsappBtn" target="_blank" rel="noopener">Confirm on WhatsApp</a>
+          <a href="#" class="btn btn-secondary btn-sm" id="confirmEmailBtn">Send via Email</a>
+          <button type="button" class="btn btn-secondary btn-sm" id="confirmIcsBtn">Add to Calendar (.ics)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="confirmPrintBtn">Print / Save PDF</button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-block no-print" id="confirmViewMineBtn">View in My Bookings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Bookings Modal -->
+  <div class="modal-backdrop" id="bookingsModal" role="dialog" aria-modal="true" aria-labelledby="bookingsModalTitle">
+    <div class="modal-dialog wide">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom:0.25rem;">Saved on This Device</span>
+          <h3 id="bookingsModalTitle">My Appointments</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="myBookingsBody"></div>
+    </div>
+  </div>
+
+  <!-- Clinic Staff Portal Modal -->
+  <div class="modal-backdrop" id="staffModal" role="dialog" aria-modal="true" aria-labelledby="staffModalTitle">
+    <div class="modal-dialog wide">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom:0.25rem;">Management View</span>
+          <h3 id="staffModalTitle">Clinic Staff Portal</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="staffModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
