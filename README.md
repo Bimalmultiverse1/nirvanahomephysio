@@ -1,6 +1,10 @@
-# Nirvana Physiotherapy & Acupuncture
+# Nirvana Physiotherapy, Acupuncture, Naturopathy & Cupping
 
-A fast, serene, **100% free** website for **Nirvana Physiotherapy & Acupuncture** supporting both **Clinic-Based Visits** and **Home Visit Services** across physiotherapy, acupuncture, and cupping therapy — hosted free forever on **GitHub Pages**.
+A fast, serene, **100% free** website for **Nirvana Physiotherapy, Acupuncture, Naturopathy & Cupping** (Gangabu, near Chiya Tantra, Kathmandu, Nepal) supporting both **Clinic-Based Visits** and **Home Visit Services** — hosted free forever on **GitHub Pages**.
+
+- **Dr. Bimal Poudel:** `9763992967` / `9810393907` (WhatsApp)
+- **Dr. Binod Poudel:** `9844462725`
+- **Email:** `bimalmultiverse2@gmail.com`
 
 ## Included Features
 

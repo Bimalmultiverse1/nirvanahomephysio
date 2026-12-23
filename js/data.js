@@ -16,7 +16,7 @@ window.NIRVANA_DATA = {
       homePrice: 1800,
       homeAvailable: true,
       featured: true,
-      practitionerId: "dr-aarav",
+      practitionerId: "dr-bimal",
       summary: "One-on-one posture assessment, manual joint mobilization, myofascial release, and a progressive home exercise routine designed to resolve the root cause of pain.",
       benefits: [
         "Hands-on spinal and peripheral joint mobilization",
@@ -39,7 +39,7 @@ window.NIRVANA_DATA = {
       homePrice: 2200,
       homeAvailable: true,
       featured: false,
-      practitionerId: "dr-aarav",
+      practitionerId: "dr-bimal",
       summary: "Gentle neuromuscular re-education, gait training, and caregiver guidance for knee/hip replacement recovery, fractures, and neurological conditions.",
       benefits: [
         "Safe transfer, balance, and walking practice",
@@ -62,7 +62,7 @@ window.NIRVANA_DATA = {
       homePrice: 1950,
       homeAvailable: true,
       featured: false,
-      practitionerId: "dr-aarav",
+      practitionerId: "dr-bimal",
       summary: "Combines deep trigger-point release, kinesio taping, dry needling, and return-to-sport mobility drills for athletes, trekkers, and gym-goers.",
       benefits: [
         "Targeted muscle knot release via sterile dry needling",
@@ -85,7 +85,7 @@ window.NIRVANA_DATA = {
       homePrice: 1700,
       homeAvailable: true,
       featured: true,
-      practitionerId: "dr-ananya",
+      practitionerId: "dr-binod",
       summary: "Ultra-fine sterile needles stimulate calm nerve signaling, boost local microcirculation, and trigger natural endorphin release without heavy medication.",
       benefits: [
         "100% single-use, sealed sterile stainless-steel needles",
@@ -108,7 +108,7 @@ window.NIRVANA_DATA = {
       homePrice: 2000,
       homeAvailable: true,
       featured: false,
-      practitionerId: "dr-ananya",
+      practitionerId: "dr-binod",
       summary: "Pairs traditional acupuncture points with gentle, adjustable micro-pulses to awaken sluggish nerves and quiet chronic lower back or facial nerve discomfort.",
       benefits: [
         "Controlled gentle pulses adjusted to your exact comfort",
@@ -131,7 +131,7 @@ window.NIRVANA_DATA = {
       homePrice: 1750,
       homeAvailable: true,
       featured: false,
-      practitionerId: "dr-ananya",
+      practitionerId: "dr-binod",
       summary: "A quiet sanctuary session focused on soothing sympathetic over-activation, easing jaw/neck clenching, supporting restful sleep, and improving digestion.",
       benefits: [
         "Encourages deeper parasympathetic relaxation",
@@ -154,7 +154,7 @@ window.NIRVANA_DATA = {
       homePrice: 1600,
       homeAvailable: true,
       featured: true,
-      practitionerId: "dr-ananya",
+      practitionerId: "dr-binod",
       summary: "Creates gentle negative pressure over tight muscles to lift restricted fascia, flush stagnant tension, and restore smooth circulation across the back and shoulders.",
       benefits: [
         "Rapid relief for stubborn upper-back & desk-posture knots",
@@ -177,7 +177,7 @@ window.NIRVANA_DATA = {
       homePrice: 2300,
       homeAvailable: true,
       featured: false,
-      practitionerId: "dr-ananya",
+      practitionerId: "dr-binod",
       summary: "Performed only after health screening under strict sterile hospital-grade hygiene with single-use disposable cups, blades, gloves, and antiseptic dressings.",
       benefits: [
         "Fresh sealed disposable kit opened in front of you",
@@ -216,7 +216,7 @@ window.NIRVANA_DATA = {
   guides: {
     clinic: {
       title: "Preparing for Your Clinic Visit",
-      intro: "Our Lazimpat sanctuary is designed to feel calm and unhurried from the moment you arrive.",
+      intro: "Our Gangabu clinic (near Chiya Tantra) is designed to feel calm and unhurried from the moment you arrive.",
       steps: [
         { label: "Arrive 10 mins early", detail: "Enjoy warm herbal tea and complete a brief one-page symptom intake before your session begins." },
         { label: "Comfortable attire", detail: "Wear loose clothing (or shorts/tank under a jacket) so the therapist can easily access your shoulder, back, or knee." },
@@ -250,7 +250,7 @@ window.NIRVANA_DATA = {
     {
       name: "Sita Gurung",
       meta: "Home Visit · Lower Back & Sciatica · Baluwatar",
-      quote: "After weeks of sciatica pain I could barely walk down the stairs. Dr. Aarav and Dr. Ananya came straight to our home with sterile equipment. Within four sessions of physiotherapy and gentle acupuncture, I was sleeping through the night again.",
+      quote: "After weeks of sciatica pain I could barely walk down the stairs. Dr. Bimal and Dr. Binod came straight to our home with sterile equipment. Within four sessions of physiotherapy and gentle acupuncture, I was sleeping through the night again.",
       therapy: "Physiotherapy + Acupuncture"
     },
     {
@@ -267,8 +267,8 @@ window.NIRVANA_DATA = {
     },
     {
       name: "Meena Tamang",
-      meta: "Clinic Visit · Migraine & Neck Tension · Lazimpat",
-      quote: "I was nervous about acupuncture needles at first, but Dr. Ananya walked me through every step. It was so gentle I actually fell asleep on the table, and my weekly tension headaches dropped dramatically.",
+      meta: "Clinic Visit · Migraine & Neck Tension · Gangabu",
+      quote: "I was nervous about acupuncture needles at first, but Dr. Binod walked me through every step. It was so gentle I actually fell asleep on the table, and my weekly tension headaches dropped dramatically.",
       therapy: "Acupuncture Therapy"
     }
   ],

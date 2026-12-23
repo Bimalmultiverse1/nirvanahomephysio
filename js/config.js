@@ -1,29 +1,34 @@
 /**
- * Nirvana Physiotherapy & Acupuncture — Central Site Configuration
- * ------------------------------------------------------------------
- * Edit values below to customize phone, WhatsApp, email, clinic
- * address, hours, NPR pricing, home-visit zones, and optional free
- * Web3Forms email delivery (https://web3forms.com — free tier).
+ * Nirvana Physiotherapy, Acupuncture, Naturopathy & Cupping — Site Configuration
+ * -------------------------------------------------------------------------------
+ * Update clinic details, phone numbers, WhatsApp, email, address, hours, NPR
+ * pricing, home-visit zones, and optional free Web3Forms email delivery here.
  */
 
 window.NIRVANA_CONFIG = {
-  clinicName: "Nirvana Physiotherapy & Acupuncture",
+  clinicName: "Nirvana Physiotherapy, Acupuncture, Naturopathy & Cupping",
   shortName: "Nirvana",
-  tagline: "Physiotherapy · Acupuncture · Cupping",
+  tagline: "Physiotherapy · Acupuncture · Naturopathy · Cupping",
   currency: "NPR",
   currencySymbol: "Rs.",
 
-  // Contact details (replace with your live clinic details)
-  phoneDisplay: "+977 980-000-0000",
-  phoneRaw: "+9779800000000",
-  whatsappNumber: "9779800000000", // Digits only, with country code (no + or spaces)
-  email: "care@nirvanaphysio.com.np",
-  addressLine: "Lazimpat, Ward 2, Kathmandu 44600, Nepal",
-  landmark: "Near Uttar Dhoka, quiet courtyard ground floor",
+  // Real contact details
+  phoneDisplay: "9810393907 / 9763992967",
+  phoneRaw: "+9779810393907",
+  phones: [
+    { label: "Dr. Bimal Poudel", number: "9810393907", raw: "+9779810393907", whatsapp: true },
+    { label: "Dr. Bimal Poudel (Alt)", number: "9763992967", raw: "+9779763992967", whatsapp: false },
+    { label: "Dr. Binod Poudel", number: "9844462725", raw: "+9779844462725", whatsapp: false }
+  ],
+  whatsappNumber: "9779810393907", // Digits only with Nepal country code
+  email: "bimalmultiverse2@gmail.com",
+  addressShort: "Gangabu, near Chiya Tantra",
+  addressLine: "Gangabu, near Chiya Tantra, Kathmandu, Nepal",
+  landmark: "Near Chiya Tantra, Gangabu",
 
-  // Free OpenStreetMap embed coordinates (Kathmandu / Lazimpat)
-  mapLat: 27.7215,
-  mapLon: 85.3204,
+  // Free OpenStreetMap embed coordinates (Gangabu / Gongabu, Kathmandu)
+  mapLat: 27.7356,
+  mapLon: 85.3168,
 
   // Operating schedule (0 = Sun, 1 = Mon, ... 6 = Sat)
   hoursLabel: "Sun – Fri: 7:00 AM – 7:00 PM · Sat: Emergency Home Visits",
@@ -48,15 +53,15 @@ window.NIRVANA_CONFIG = {
   // Home Visit Service Zones & Travel Charges (NPR)
   homeZones: [
     {
-      id: "ring-road-core",
-      name: "Central Kathmandu (Lazimpat, Maharajgunj, Baluwatar, Durbar Marg)",
+      id: "gangabu-core",
+      name: "Gangabu, Samakhusi, Tokha, Balaju & Maharajgunj",
       fee: 300,
-      eta: "35 – 50 mins",
+      eta: "30 – 45 mins",
       sameDay: true
     },
     {
       id: "inside-ring",
-      name: "Inside Ring Road (Baneshwor, Thamel, Kalanki, Chabahil, Putalisadak)",
+      name: "Inside Ring Road (Lazimpat, Baluwatar, Thamel, Baneshwor, Kalanki)",
       fee: 450,
       eta: "45 – 75 mins",
       sameDay: true
@@ -64,12 +69,12 @@ window.NIRVANA_CONFIG = {
     {
       id: "lalitpur-core",
       name: "Lalitpur (Sanepa, Jawalakhel, Kupondole, Jhamsikhel, Pulchowk)",
-      fee: 500,
-      eta: "50 – 80 mins",
+      fee: 550,
+      eta: "55 – 85 mins",
       sameDay: true
     },
     {
-      id: "bhaktapur-outer",
+      id: "outer-valley",
       name: "Outside Ring Road / Bhaktapur / Budhanilkantha / Kirtipur",
       fee: 750,
       eta: "70 – 100 mins",
@@ -80,26 +85,31 @@ window.NIRVANA_CONFIG = {
   // Practitioners
   practitioners: [
     {
-      id: "dr-aarav",
-      name: "Dr. Aarav Sharma, BPT, MPT",
-      role: "Senior Orthopedic & Neuro Physiotherapist",
-      specialties: ["Physiotherapy", "Post-Op Rehab", "Dry Needling", "Home Visits"],
-      experience: "9+ years clinical & home rehabilitation",
+      id: "dr-bimal",
+      initials: "BP",
+      name: "Dr. Bimal Poudel",
+      role: "Physiotherapy, Acupuncture, Naturopathy & Cupping",
+      specialties: ["Physiotherapy", "Acupuncture", "Naturopathy", "Cupping Therapy", "Home Visits"],
+      phones: [
+        { number: "9763992967", raw: "+9779763992967" },
+        { number: "9810393907", raw: "+9779810393907", whatsapp: true }
+      ],
       languages: "Nepali, English, Hindi",
-      availability: "Sun – Fri · Clinic & Home Visits",
-      photo: "assets/images/team-physio.jpg",
-      bio: "Specializes in spine and joint mobilization, stroke rehabilitation, and gentle functional mobility plans tailored for both working professionals and seniors at home."
+      availability: "Clinic (Gangabu) & Home Visits",
+      bio: "Provides integrated clinic-based and doorstep care combining orthopedic physiotherapy, sterile acupuncture, natural holistic therapy (naturopathy), and cupping therapy."
     },
     {
-      id: "dr-ananya",
-      name: "Dr. Ananya Rai, BNYS, Cert. Acu.",
-      role: "Certified Acupuncturist & Cupping Specialist",
-      specialties: ["Acupuncture", "Cupping Therapy", "Migraine & Nerve Care", "Home Visits"],
-      experience: "7+ years holistic pain & meridian therapy",
-      languages: "Nepali, English",
-      availability: "Sun – Sat · Clinic & Home Visits",
-      photo: "assets/images/team-acupuncturist.jpg",
-      bio: "Combines evidence-informed acupuncture and sterile glass cupping with calm patient education to address chronic tension, sciatica, migraines, stress, and athletic recovery."
+      id: "dr-binod",
+      initials: "BP",
+      name: "Dr. Binod Poudel",
+      role: "Physiotherapy, Acupuncture & Home Care Specialist",
+      specialties: ["Physiotherapy", "Acupuncture", "Cupping Therapy", "Post-Op Rehab", "Home Visits"],
+      phones: [
+        { number: "9844462725", raw: "+9779844462725" }
+      ],
+      languages: "Nepali, English, Hindi",
+      availability: "Clinic (Gangabu) & Home Visits",
+      bio: "Focused on hands-on joint and spine pain relief, post-surgical and senior mobility rehabilitation, and patient-paced recovery sessions at our clinic or your home."
     }
   ],
 

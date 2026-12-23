@@ -312,7 +312,7 @@
       );
       detail.innerHTML =
         heroMode === "clinic"
-          ? `Lazimpat sanctuary · Starting <strong>${formatNPR(minPrice)}</strong>`
+          ? `${esc(CFG.addressShort || "Gangabu, near Chiya Tantra")} · Starting <strong>${formatNPR(minPrice)}</strong>`
           : `Home visit kit · Starting <strong>${formatNPR(minPrice)}</strong> + travel`;
     };
     buttons.forEach((btn) => {
@@ -908,25 +908,35 @@
   // ---------- Team & Stories ----------
   function initTeamAndStories() {
     $("#teamGrid").innerHTML = CFG.practitioners
-      .map(
-        (p) => `
+      .map((p) => {
+        const phoneLinks = (p.phones || [])
+          .map(
+            (ph) =>
+              `<a href="tel:${esc(ph.raw)}">${esc(ph.number)}</a>${ph.whatsapp ? ` <span style="color:var(--sage);font-size:0.76rem;font-weight:600;">(WhatsApp)</span>` : ""}`
+          )
+          .join(" · ");
+        const waBtn = (p.phones || []).find((ph) => ph.whatsapp)
+          ? `<a class="btn btn-whatsapp btn-sm" href="${buildWhatsAppUrl(`Hello ${p.name}, I would like to ask about an appointment at ${CFG.clinicName}.`)}" target="_blank" rel="noopener">WhatsApp</a>`
+          : "";
+        return `
       <article class="team-card">
-        <div class="team-photo">
-          <img src="${esc(p.photo)}" alt="${esc(p.name)}" width="864" height="1152">
-        </div>
+        <div class="team-monogram" aria-hidden="true">${esc(p.initials || "NP")}</div>
         <div class="team-body">
           <span class="team-role">${esc(p.role)}</span>
           <h3>${esc(p.name)}</h3>
           <p>${esc(p.bio)}</p>
           <div class="team-meta">
-            <span><strong>Experience:</strong> ${esc(p.experience)}</span>
+            <span><strong>Direct:</strong> ${phoneLinks}</span>
             <span><strong>Languages:</strong> ${esc(p.languages)}</span>
-            <span><strong>Hours:</strong> ${esc(p.availability)}</span>
+            <span><strong>Service:</strong> ${esc(p.availability)}</span>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" style="align-self:flex-start;margin-top:0.35rem;" data-book-doc="${esc(p.id)}">Book with Specialist</button>
+          <div class="team-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-book-doc="${esc(p.id)}">Book Appointment</button>
+            ${waBtn}
+          </div>
         </div>
-      </article>`
-      )
+      </article>`;
+      })
       .join("");
 
     $$("[data-book-doc]").forEach((btn) => {
@@ -997,11 +1007,18 @@
       <div class="contact-row">
         <span>Clinic Address</span>
         <strong>${esc(CFG.addressLine)}</strong>
-        <div style="font-size:0.86rem;color:var(--ink-subtle);">${esc(CFG.landmark)}</div>
       </div>
       <div class="contact-row">
-        <span>Phone &amp; WhatsApp</span>
-        <a href="tel:${esc(CFG.phoneRaw)}">${esc(CFG.phoneDisplay)}</a>
+        <span>Dr. Bimal Poudel</span>
+        <div>
+          <a href="tel:+9779763992967">9763992967</a> ·
+          <a href="tel:+9779810393907">9810393907</a>
+          <span style="font-size:0.82rem;color:var(--sage);font-weight:600;margin-left:0.25rem;">(WhatsApp)</span>
+        </div>
+      </div>
+      <div class="contact-row">
+        <span>Dr. Binod Poudel</span>
+        <a href="tel:+9779844462725">9844462725</a>
       </div>
       <div class="contact-row">
         <span>Email</span>
@@ -1015,13 +1032,14 @@
     const bbox = `${CFG.mapLon - 0.012}%2C${CFG.mapLat - 0.008}%2C${CFG.mapLon + 0.012}%2C${CFG.mapLat + 0.008}`;
     $("#clinicMapFrame").src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${CFG.mapLat}%2C${CFG.mapLon}`;
 
-    const waGreeting = buildWhatsAppUrl(`Hello ${CFG.clinicName}, I would like to ask about physiotherapy, acupuncture, or home visit availability.`);
+    const waGreeting = buildWhatsAppUrl(`Hello ${CFG.clinicName}, I would like to ask about physiotherapy, acupuncture, naturopathy, cupping, or home visit availability.`);
     $("#waFloatBtn").href = waGreeting;
     $("#contactWhatsappLink").href = waGreeting;
 
     $("#footerContactList").innerHTML = `
       <li>${esc(CFG.addressLine)}</li>
-      <li><a href="tel:${esc(CFG.phoneRaw)}">${esc(CFG.phoneDisplay)}</a></li>
+      <li>Dr. Bimal: <a href="tel:+9779763992967">9763992967</a> / <a href="tel:+9779810393907">9810393907</a></li>
+      <li>Dr. Binod: <a href="tel:+9779844462725">9844462725</a></li>
       <li><a href="mailto:${esc(CFG.email)}">${esc(CFG.email)}</a></li>
       <li>${esc(CFG.hoursLabel)}</li>`;
 
