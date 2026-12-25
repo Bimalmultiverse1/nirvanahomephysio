@@ -1,0 +1,18 @@
+{
+  "name": "Nirvana Physiotherapy, Acupuncture, Naturopathy & Cupping",
+  "short_name": "Nirvana Physio",
+  "description": "Clinic-based and home-visit physiotherapy, acupuncture, naturopathy, and cupping therapy in Gangabu, Kathmandu, Nepal.",
+  "start_url": "/nirvanahomephysio/",
+  "scope": "/nirvanahomephysio/",
+  "display": "standalone",
+  "background_color": "#fbf9f5",
+  "theme_color": "#214e43",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

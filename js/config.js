@@ -11,6 +11,12 @@ window.NIRVANA_CONFIG = {
   tagline: "Physiotherapy · Acupuncture · Naturopathy · Cupping",
   currency: "NPR",
   currencySymbol: "Rs.",
+  baseUrl: "https://bimalmultiverse1.github.io/nirvanahomephysio",
+  basePath: "/nirvanahomephysio",
+
+  // Optional privacy-conscious Google Analytics 4 Measurement ID (e.g. "G-XXXXXXXXXX").
+  // Leave blank "" to disable analytics completely (zero cookies, zero external requests).
+  ga4MeasurementId: "",
 
   // Real contact details
   phoneDisplay: "9810393907 / 9763992967",
@@ -113,10 +119,10 @@ window.NIRVANA_CONFIG = {
     }
   ],
 
-  // Social links (update with your own URLs)
+  // Social links (add your verified clinic profile URLs only)
   social: {
-    facebook: "https://facebook.com",
-    instagram: "https://instagram.com",
-    tiktok: "https://tiktok.com"
+    facebook: "",
+    instagram: "",
+    tiktok: ""
   }
 };

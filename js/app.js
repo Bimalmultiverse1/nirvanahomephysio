@@ -329,6 +329,19 @@
   }
 
   // ---------- Treatments Section ----------
+  function pictureMarkup(jpgPath, alt, width, height, lazy = true) {
+    const stem = String(jpgPath || "").replace(/\.jpg$/i, "");
+    const isHero = stem.includes("hero-sanctuary");
+    const smW = isHero ? 640 : 480;
+    const fullW = isHero ? 1200 : 960;
+    const loadingAttr = lazy ? 'loading="lazy" decoding="async"' : 'fetchpriority="high" decoding="async"';
+    return `<picture>
+      <source type="image/avif" srcset="${esc(stem)}.avif">
+      <source type="image/webp" srcset="${esc(stem)}-${smW}w.webp ${smW}w, ${esc(stem)}.webp ${fullW}w" sizes="(max-width: 680px) 100vw, (max-width: 1024px) 50vw, 33vw">
+      <img src="${esc(jpgPath)}" alt="${esc(alt)}" width="${width}" height="${height}" ${loadingAttr}>
+    </picture>`;
+  }
+
   function renderServices() {
     const grid = $("#servicesGrid");
     const list = DATA.services.filter((s) =>
@@ -338,17 +351,21 @@
       .map((s) => {
         const price = state.rateMode === "clinic" ? s.clinicPrice : s.homePrice;
         const rateLabel = state.rateMode === "clinic" ? "At Clinic" : "Home Visit (+ travel)";
+        const isHeroImg = s.image.includes("hero-sanctuary");
+        const w = isHeroImg ? 1344 : 960;
+        const h = isHeroImg ? 756 : 720;
+        const alt = s.imageAlt || s.title;
         return `
           <article class="service-card">
             <div class="service-media">
-              <img src="${esc(s.image)}" alt="${esc(s.title)}" width="960" height="720">
+              ${pictureMarkup(s.image, alt, w, h, true)}
             </div>
             <div class="service-body">
               <div class="service-meta-line">
                 <span>${esc(s.categoryLabel)}</span>
                 <span class="service-duration">${s.duration} min</span>
               </div>
-              <h3>${esc(s.title)}</h3>
+              <h3>${s.pageUrl ? `<a href="${esc(s.pageUrl)}">${esc(s.title)}</a>` : esc(s.title)}</h3>
               <p>${esc(s.subtitle)}</p>
               <div class="service-footer">
                 <div class="service-price">
@@ -403,9 +420,10 @@
     const s = getService(id);
     $("#serviceModalCategory").textContent = `${s.categoryLabel} · ${s.duration} minutes`;
     $("#serviceModalTitle").textContent = s.title;
+    const isHeroImg = s.image.includes("hero-sanctuary");
     $("#serviceModalBody").innerHTML = `
       <div class="modal-photo">
-        <img src="${esc(s.image)}" alt="${esc(s.title)}">
+        ${pictureMarkup(s.image, s.imageAlt || s.title, isHeroImg ? 1344 : 960, isHeroImg ? 756 : 720, true)}
       </div>
       <p style="color:var(--ink-muted);">${esc(s.summary)}</p>
       <div>
@@ -420,6 +438,7 @@
         <div class="receipt-row"><span>Home Visit Rate</span><strong>${formatNPR(s.homePrice)} + area travel</strong></div>
       </div>
       <p style="font-size:0.84rem;color:var(--ink-subtle);"><strong>Good to know:</strong> ${esc(s.caution)}</p>
+      ${s.pageUrl ? `<p style="font-size:0.88rem;"><a href="${esc(s.pageUrl)}" style="color:var(--sage);font-weight:600;text-decoration:underline;">Read full clinical guide &amp; FAQs →</a></p>` : ""}
       <div class="confirm-actions">
         <button type="button" class="btn btn-primary" id="modalBookClinicBtn">Book Clinic Visit</button>
         <button type="button" class="btn btn-secondary" id="modalBookHomeBtn">Book Home Visit</button>
@@ -740,6 +759,13 @@
       const all = getBookings();
       all.unshift(booking);
       saveBookings(all);
+      if (typeof window.nirvanaTrack === "function") {
+        window.nirvanaTrack("booking_submitted", {
+          care_mode: booking.mode,
+          service_category: svc.category,
+          page_location_group: "homepage"
+        });
+      }
 
       const web3Res = await tryWeb3Forms({
         subject: `New Nirvana Booking ${booking.ref} — ${booking.serviceTitle}`,
@@ -1072,6 +1098,11 @@
       const all = getInquiries();
       all.unshift(inquiry);
       saveInquiries(all);
+      if (typeof window.nirvanaTrack === "function") {
+        window.nirvanaTrack("contact_form_submitted", {
+          page_location_group: "homepage"
+        });
+      }
 
       const res = await tryWeb3Forms({
         subject: `Nirvana Inquiry from ${name}`,

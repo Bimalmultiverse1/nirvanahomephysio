@@ -6,6 +6,8 @@ window.NIRVANA_DATA = {
   services: [
     {
       id: "ortho-physio",
+      pageUrl: "services/orthopedic-physiotherapy/",
+      imageAlt: "Orthopedic and spine physiotherapy joint mobilization session at Nirvana clinic in Gangabu, Kathmandu",
       category: "physiotherapy",
       categoryLabel: "Physiotherapy",
       title: "Orthopedic & Spine Physiotherapy",
@@ -29,6 +31,8 @@ window.NIRVANA_DATA = {
     },
     {
       id: "post-op-neuro",
+      pageUrl: "services/stroke-rehabilitation/",
+      imageAlt: "Physiotherapist providing post-surgical and stroke rehabilitation at home in Kathmandu",
       category: "physiotherapy",
       categoryLabel: "Physiotherapy",
       title: "Post-Surgical & Stroke Rehab",
@@ -52,6 +56,8 @@ window.NIRVANA_DATA = {
     },
     {
       id: "sports-physio",
+      pageUrl: "services/sports-injury-rehabilitation/",
+      imageAlt: "Sports injury physiotherapy and dry needling recovery session in Kathmandu",
       category: "physiotherapy",
       categoryLabel: "Physiotherapy",
       title: "Sports Injury & Dry Needling",
@@ -75,6 +81,8 @@ window.NIRVANA_DATA = {
     },
     {
       id: "pain-acupuncture",
+      pageUrl: "services/acupuncture-treatment/",
+      imageAlt: "Sterile single-use acupuncture treatment for sciatica and nerve pain in Kathmandu",
       category: "acupuncture",
       categoryLabel: "Acupuncture",
       title: "Classic Pain & Nerve Acupuncture",
@@ -98,6 +106,8 @@ window.NIRVANA_DATA = {
     },
     {
       id: "electro-acupuncture",
+      pageUrl: "services/acupuncture-treatment/",
+      imageAlt: "Electro-acupuncture therapy for chronic nerve and lower back pain in Kathmandu",
       category: "acupuncture",
       categoryLabel: "Acupuncture",
       title: "Electro-Acupuncture Therapy",
@@ -121,6 +131,8 @@ window.NIRVANA_DATA = {
     },
     {
       id: "stress-sleep-acu",
+      pageUrl: "services/naturopathy-services/",
+      imageAlt: "Calm holistic acupuncture and naturopathy session for sleep and stress balance in Kathmandu",
       category: "acupuncture",
       categoryLabel: "Acupuncture",
       title: "Calm, Sleep & Digestive Balance",
@@ -144,6 +156,8 @@ window.NIRVANA_DATA = {
     },
     {
       id: "dry-fire-cupping",
+      pageUrl: "services/cupping-therapy/",
+      imageAlt: "Glass fire and vacuum cupping therapy for upper back and shoulder tension in Gangabu, Kathmandu",
       category: "cupping",
       categoryLabel: "Cupping Therapy",
       title: "Glass Fire & Vacuum Cupping",
@@ -167,6 +181,8 @@ window.NIRVANA_DATA = {
     },
     {
       id: "wet-cupping",
+      pageUrl: "services/cupping-therapy/",
+      imageAlt: "Sterile single-use wet hijama cupping therapy protocol in Kathmandu",
       category: "cupping",
       categoryLabel: "Cupping Therapy",
       title: "Hygienic Wet (Hijama) Cupping",
@@ -190,6 +206,8 @@ window.NIRVANA_DATA = {
     },
     {
       id: "integrated-combo",
+      pageUrl: "services/",
+      imageAlt: "Combined physiotherapy, acupuncture and cupping therapy room at Nirvana clinic in Gangabu, Kathmandu",
       category: "combo",
       categoryLabel: "Integrated Package",
       title: "Nirvana Triad: Physio + Acu + Cupping",

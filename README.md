@@ -39,3 +39,13 @@ Treatment descriptions, prices (NPR), preparation guides, testimonials, and FAQs
 2. GitHub Actions (`.github/workflows/deploy-pages.yml`) automatically deploys the site to GitHub Pages whenever you push.
 3. Under **Settings → Pages**, make sure **Source** is set to **GitHub Actions**.
 4. Your site is live free at `https://<your-username>.github.io/<repo-name>/` (and you can also connect a custom domain for free with automatic HTTPS).
+
+## SEO Architecture & Maintenance
+
+- **12 Dedicated Service Landing Pages** under `services/`
+- **10 Evidence-Informed Health Blog Articles** under `blog/`
+- **Trust & E-E-A-T Pages**: `about/`, `practitioners/`, `contact/`, `privacy-policy/`, `terms/`, `medical-disclaimer/`
+- **Nepali Localized Version**: `ne/` and `ne/services/` with reciprocal `hreflang` tags
+- **Technical SEO**: `sitemap.xml`, `robots.txt`, custom `404.html`, `site.webmanifest`, AVIF/WebP responsive images, JSON-LD structured data, and centralized [`seo.config.json`](seo.config.json)
+- See [`SEO-MAINTENANCE.md`](SEO-MAINTENANCE.md) for adding new pages/articles, Google Search Console setup, GA4 connection, and Google Business Profile steps.
+

@@ -1,0 +1,94 @@
+{
+  "siteName": "Nirvana Physiotherapy, Acupuncture, Naturopathy & Cupping",
+  "shortName": "Nirvana",
+  "defaultTitle": "Physiotherapy in Kathmandu | Nirvana Clinic & Home Visits — Gangabu",
+  "defaultDescription": "Physiotherapy, home visit rehabilitation, sterile acupuncture, naturopathy, and cupping therapy in Gangabu, near Chiya Tantra, Kathmandu. Care by Dr. Bimal Poudel and Dr. Binod Poudel.",
+  "baseUrl": "https://bimalmultiverse1.github.io/nirvanahomephysio",
+  "basePath": "/nirvanahomephysio",
+  "defaultOgImage": "https://bimalmultiverse1.github.io/nirvanahomephysio/assets/images/hero-sanctuary.jpg",
+  "defaultOgImageAlt": "Sunlit, calm interior of Nirvana Physiotherapy, Acupuncture, Naturopathy and Cupping clinic in Gangabu, Kathmandu",
+  "themeColor": "#214E43",
+  "defaultLang": "en",
+  "supportedLangs": ["en", "ne"],
+  "lastReviewed": "2026-12-25",
+  "ga4MeasurementId": "",
+  "googleSiteVerification": "",
+  "organization": {
+    "legalName": "Nirvana Physiotherapy, Acupuncture, Naturopathy & Cupping",
+    "email": "bimalmultiverse2@gmail.com",
+    "primaryPhone": "+9779810393907",
+    "whatsappNumber": "9779810393907",
+    "phones": [
+      { "label": "Dr. Bimal Poudel", "display": "9810393907", "raw": "+9779810393907", "whatsapp": true },
+      { "label": "Dr. Bimal Poudel (Alt)", "display": "9763992967", "raw": "+9779763992967", "whatsapp": false },
+      { "label": "Dr. Binod Poudel", "display": "9844462725", "raw": "+9779844462725", "whatsapp": false }
+    ],
+    "address": {
+      "streetAddress": "Gangabu, near Chiya Tantra",
+      "addressLocality": "Kathmandu",
+      "addressRegion": "Bagmati Province",
+      "addressCountry": "NP"
+    },
+    "geo": {
+      "latitude": 27.7356,
+      "longitude": 85.3168
+    },
+    "priceRange": "NPR 1000 - NPR 3000",
+    "openingHours": "Sun - Fri: 7:00 AM - 7:00 PM; Sat: Emergency Home Visits",
+    "openingHoursSpec": [
+      {
+        "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:00",
+        "closes": "19:00"
+      }
+    ],
+    "areaServed": [
+      "Gangabu, Kathmandu",
+      "Samakhusi, Kathmandu",
+      "Tokha, Kathmandu",
+      "Balaju, Kathmandu",
+      "Maharajgunj, Kathmandu",
+      "Lazimpat, Kathmandu",
+      "Baluwatar, Kathmandu",
+      "Thamel, Kathmandu",
+      "Baneshwor, Kathmandu",
+      "Kalanki, Kathmandu",
+      "Lalitpur (Sanepa, Jawalakhel, Kupondole, Jhamsikhel, Pulchowk)",
+      "Bhaktapur",
+      "Budhanilkantha",
+      "Kirtipur"
+    ],
+    "medicalSpecialties": [
+      "Physiotherapy",
+      "Acupuncture",
+      "Naturopathy",
+      "Cupping Therapy"
+    ],
+    "sameAs": []
+  },
+  "practitioners": [
+    {
+      "id": "dr-bimal",
+      "name": "Dr. Bimal Poudel",
+      "jobTitle": "Physiotherapy, Acupuncture, Naturopathy & Cupping Practitioner",
+      "specialties": ["Physiotherapy", "Acupuncture", "Naturopathy", "Cupping Therapy", "Home Visits"],
+      "languages": ["Nepali", "English", "Hindi"],
+      "telephone": "+9779810393907",
+      "altTelephone": "+9779763992967",
+      "bio": "Provides integrated clinic-based and doorstep care combining orthopedic physiotherapy, sterile acupuncture, natural holistic therapy (naturopathy), and cupping therapy in Gangabu and across Kathmandu Valley."
+    },
+    {
+      "id": "dr-binod",
+      "name": "Dr. Binod Poudel",
+      "jobTitle": "Physiotherapy, Acupuncture & Home Care Practitioner",
+      "specialties": ["Physiotherapy", "Acupuncture", "Cupping Therapy", "Post-Op Rehab", "Home Visits"],
+      "languages": ["Nepali", "English", "Hindi"],
+      "telephone": "+9779844462725",
+      "bio": "Focused on hands-on joint and spine pain relief, post-surgical and senior mobility rehabilitation, and patient-paced recovery sessions at our Gangabu clinic or your home."
+    }
+  ],
+  "robots": {
+    "disallow": ["/scripts/"],
+    "allow": ["/"]
+  }
+}
