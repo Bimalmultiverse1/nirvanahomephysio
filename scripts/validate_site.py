@@ -98,7 +98,9 @@ def resolve_local(page_file: Path, raw_href: str) -> Path | None:
 def main() -> None:
     html_files = sorted(
         p for p in ROOT.rglob("*.html")
-        if ".git" not in p.parts and "scripts" not in p.parts
+        if ".git" not in p.parts
+        and "scripts" not in p.parts
+        and not (p.parent == ROOT and re.fullmatch(r"google[0-9a-f]{16}\.html", p.name))
     )
     errors: list[str] = []
     warnings: list[str] = []
