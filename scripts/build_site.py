@@ -325,7 +325,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="{font_url}" rel="stylesheet">
 
-  <link rel="stylesheet" href="{prefix}css/styles.css">
+  <link rel="stylesheet" href="{prefix}css/styles.css?v=20261227">
   <link rel="stylesheet" href="{prefix}css/pages.css">
 
   {ld_block}
@@ -427,7 +427,7 @@ def render_shell(
     <span>WhatsApp</span>
   </a>
 
-  <script src="{prefix}js/config.js"></script>
+  <script src="{prefix}js/config.js?v=20261227"></script>
   <script src="{prefix}js/analytics.js" defer></script>
   <script src="{prefix}js/site.js" defer></script>
 </body>
