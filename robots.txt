@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /scripts/
 
-Sitemap: https://bimalmultiverse1.github.io/nirvanahomephysio/sitemap.xml
+Sitemap: https://nirvanahomephysio.com/sitemap.xml

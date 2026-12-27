@@ -11,8 +11,8 @@ window.NIRVANA_CONFIG = {
   tagline: "Physiotherapy · Acupuncture · Naturopathy · Cupping",
   currency: "NPR",
   currencySymbol: "Rs.",
-  baseUrl: "https://bimalmultiverse1.github.io/nirvanahomephysio",
-  basePath: "/nirvanahomephysio",
+  baseUrl: "https://nirvanahomephysio.com",
+  basePath: "",
 
   // Optional privacy-conscious Google Analytics 4 Measurement ID (e.g. "G-XXXXXXXXXX").
   // Leave blank "" to disable analytics completely (zero cookies, zero external requests).
