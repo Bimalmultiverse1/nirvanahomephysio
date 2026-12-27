@@ -1,8 +1,8 @@
 {
   "siteName": "Nirvana Physiotherapy, Acupuncture, Naturopathy & Cupping",
   "shortName": "Nirvana",
-  "defaultTitle": "Physiotherapy in Kathmandu | Nirvana Clinic & Home Visits — Gangabu",
-  "defaultDescription": "Physiotherapy, home visit rehabilitation, sterile acupuncture, naturopathy, and cupping therapy in Gangabu, near Chiya Tantra, Kathmandu. Care by Dr. Bimal Poudel and Dr. Binod Poudel.",
+  "defaultTitle": "Physiotherapy in Kathmandu | Nirvana Clinic & Home Visits",
+  "defaultDescription": "Physiotherapy, home visits, acupuncture, naturopathy & cupping in Gangabu, Kathmandu. Care by Dr. Bimal & Dr. Binod Poudel. Book clinic or home sessions.",
   "baseUrl": "https://nirvanahomephysio.com",
   "basePath": "",
   "defaultOgImage": "https://nirvanahomephysio.com/assets/images/hero-sanctuary.jpg",
@@ -10,7 +10,7 @@
   "themeColor": "#214E43",
   "defaultLang": "en",
   "supportedLangs": ["en", "ne"],
-  "lastReviewed": "2026-12-25",
+  "lastReviewed": "2026-12-27",
   "ga4MeasurementId": "",
   "googleSiteVerification": "",
   "organization": {

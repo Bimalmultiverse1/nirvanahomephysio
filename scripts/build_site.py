@@ -71,10 +71,11 @@ def json_ld_script(data: dict) -> str:
 
 
 def clinic_ref_ld() -> dict:
-    return {
+    data = {
         "@type": "MedicalBusiness",
         "@id": f"{BASE_URL}/#clinic",
         "name": SITE_NAME,
+        "alternateName": "Nirvana Physiotherapy",
         "url": f"{BASE_URL}/",
         "image": CFG["defaultOgImage"],
         "telephone": ORG["primaryPhone"],
@@ -92,7 +93,39 @@ def clinic_ref_ld() -> dict:
             {"@type": "OpeningHoursSpecification", **spec}
             for spec in ORG["openingHoursSpec"]
         ],
+        "areaServed": [{"@type": "Place", "name": area} for area in ORG["areaServed"]],
+        "medicalSpecialty": ORG["medicalSpecialties"],
         "hasMap": MAPS_URL,
+    }
+    if ORG.get("sameAs"):
+        data["sameAs"] = ORG["sameAs"]
+    return data
+
+
+def webpage_ld(rel_path: str, name: str, description: str, lang: str = "en", page_type: str = "WebPage") -> dict:
+    url = abs_url(rel_path)
+    return {
+        "@type": page_type,
+        "@id": f"{url}#webpage",
+        "url": url,
+        "name": name,
+        "description": description,
+        "inLanguage": lang,
+        "isPartOf": {"@id": f"{BASE_URL}/#website"},
+        "about": {"@id": f"{BASE_URL}/#clinic"},
+    }
+
+
+def person_ld(pid: str) -> dict:
+    pr = PRACTITIONERS[pid]
+    return {
+        "@type": "Person",
+        "@id": f"{BASE_URL}/practitioners/#{pid}",
+        "name": pr["name"],
+        "jobTitle": pr["jobTitle"],
+        "telephone": pr["telephone"],
+        "knowsLanguage": pr["languages"],
+        "worksFor": {"@id": f"{BASE_URL}/#clinic"},
     }
 
 
@@ -128,6 +161,7 @@ def render_shell(
     og_type: str = "website",
     og_image: str | None = None,
     og_image_alt: str | None = None,
+    preload_image: str | None = None,
     robots: str = "index, follow, max-image-preview:large",
     hreflangs: list[tuple[str, str]] | None = None,
     ld_graph: list[dict] | None = None,
@@ -136,6 +170,12 @@ def render_shell(
     canonical = abs_url(rel_path)
     img_url = og_image or CFG["defaultOgImage"]
     img_alt = og_image_alt or CFG["defaultOgImageAlt"]
+    img_is_hero = "hero-sanctuary" in img_url
+    img_w, img_h = (1344, 756) if img_is_hero else (960, 720)
+    preload_tag = (
+        f'<link rel="preload" as="image" type="image/avif" href="{e(preload_image)}" fetchpriority="high">'
+        if preload_image else ""
+    )
     og_locale = "ne_NP" if lang == "ne" else "en_US"
     hreflang_tags = ""
     if hreflangs:
@@ -182,7 +222,7 @@ def render_shell(
       <a href="{prefix}#booking" class="btn btn-primary btn-block">अपोइन्टमेन्ट बुक गर्नुहोस्</a>
     </div>"""
         footer_col1 = f"""
-          <h4>प्रमुख सेवाहरू</h4>
+          <p class="footer-heading">प्रमुख सेवाहरू</p>
           <ul class="footer-links">
             <li><a href="{prefix}services/home-visit-physiotherapy/">घरमै फिजियोथेरापी सेवा</a></li>
             <li><a href="{prefix}services/stroke-rehabilitation/">स्ट्रोक पुनर्स्थापना</a></li>
@@ -191,7 +231,7 @@ def render_shell(
             <li><a href="{prefix}services/cupping-therapy/">कपिङ थेरापी</a></li>
           </ul>"""
         footer_col2 = f"""
-          <h4>लिङ्कहरू</h4>
+          <p class="footer-heading">लिङ्कहरू</p>
           <ul class="footer-links">
             <li><a href="{prefix}ne/services/">सेवा र शुल्कहरू</a></li>
             <li><a href="{prefix}services/">सबै १२ सेवाहरू (EN)</a></li>
@@ -224,7 +264,7 @@ def render_shell(
       <a href="{prefix}#booking" class="btn btn-primary btn-block">Book an Appointment</a>
     </div>"""
         footer_col1 = f"""
-          <h4>Therapies</h4>
+          <p class="footer-heading">Therapies</p>
           <ul class="footer-links">
             <li><a href="{prefix}services/home-visit-physiotherapy/">Home Visit Physiotherapy</a></li>
             <li><a href="{prefix}services/orthopedic-physiotherapy/">Orthopedic Physiotherapy</a></li>
@@ -234,7 +274,7 @@ def render_shell(
             <li><a href="{prefix}services/naturopathy-services/">Naturopathy Services</a></li>
           </ul>"""
         footer_col2 = f"""
-          <h4>Explore &amp; Trust</h4>
+          <p class="footer-heading">Explore &amp; Trust</p>
           <ul class="footer-links">
             <li><a href="{prefix}services/">All 12 Services</a></li>
             <li><a href="{prefix}blog/">Health &amp; Recovery Blog</a></li>
@@ -268,6 +308,8 @@ def render_shell(
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(description)}">
   <meta property="og:image" content="{e(img_url)}">
+  <meta property="og:image:width" content="{img_w}">
+  <meta property="og:image:height" content="{img_h}">
   <meta property="og:image:alt" content="{e(img_alt)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{e(title)}">
@@ -277,6 +319,7 @@ def render_shell(
 
   <link rel="icon" type="image/svg+xml" href="{prefix}assets/favicon.svg">
   <link rel="manifest" href="{prefix}site.webmanifest">
+  {preload_tag}
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -355,7 +398,7 @@ def render_shell(
         </div>
 
         <div>
-          <h4>Clinic &amp; Hours</h4>
+          <p class="footer-heading">Clinic &amp; Hours</p>
           <ul class="footer-links">
             <li>Gangabu, near Chiya Tantra, Kathmandu, Nepal</li>
             <li>Dr. Bimal: <a href="tel:+9779763992967">9763992967</a> / <a href="tel:+9779810393907">9810393907</a></li>
@@ -439,6 +482,7 @@ def build_services() -> list[tuple[str, str, str]]:
     </section>
     <section class="section">
       <div class="container">
+        <h2 class="sr-only">All 12 Therapy and Condition Guides</h2>
         <div class="cards-grid-3">{''.join(cards)}
         </div>
       </div>
@@ -471,13 +515,25 @@ def build_services() -> list[tuple[str, str, str]]:
         render_shell(
             rel_path="services/",
             prefix=prefix,
-            title="All Physiotherapy, Acupuncture & Cupping Services | Nirvana Kathmandu",
-            description="Explore all 12 services offered by Nirvana Physiotherapy in Gangabu, Kathmandu — including home visit physio, stroke rehab, orthopedic, back pain, acupuncture, cupping, and naturopathy.",
+            title="Physiotherapy & Wellness Services | Nirvana Kathmandu",
+            description="Explore all 12 services in Gangabu, Kathmandu: home visit physiotherapy, stroke rehab, orthopedic, back pain, acupuncture, cupping & naturopathy.",
             body_html=body,
             page_group="services-hub",
             active_nav="services",
             hreflangs=[("en", "services/"), ("ne", "ne/services/"), ("x-default", "services/")],
-            ld_graph=[clinic_ref_ld(), breadcrumb_ld(bc)],
+            ld_graph=[
+                clinic_ref_ld(),
+                webpage_ld("services/", "Physiotherapy & Wellness Services | Nirvana Kathmandu", "Explore all 12 services in Gangabu, Kathmandu: home visit physiotherapy, stroke rehab, orthopedic, back pain, acupuncture, cupping & naturopathy.", page_type="CollectionPage"),
+                breadcrumb_ld(bc),
+                {
+                    "@type": "ItemList",
+                    "name": "Nirvana Physiotherapy Services",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": idx + 1, "name": svc["h1"], "url": abs_url(f"services/{svc['slug']}/")}
+                        for idx, svc in enumerate(SERVICES)
+                    ],
+                },
+            ],
         ),
     )
     urls.append(("services/", "0.9", "monthly"))
@@ -603,6 +659,7 @@ def build_services() -> list[tuple[str, str, str]]:
 
         ld = [
             clinic_ref_ld(),
+            webpage_ld(rel, s["title"], s["description"]),
             breadcrumb_ld(bc),
             {
                 "@type": "Service",
@@ -637,6 +694,7 @@ def build_services() -> list[tuple[str, str, str]]:
                 page_group="service-page",
                 og_image=f"{BASE_URL}/assets/images/{s['image']}",
                 og_image_alt=s["image_alt"],
+                preload_image=f"{prefix}assets/images/{s['image'].rsplit('.', 1)[0]}.avif",
                 ld_graph=ld,
                 active_nav="services",
             ),
@@ -672,6 +730,7 @@ def build_blog() -> list[tuple[str, str, str]]:
     </section>
     <section class="section">
       <div class="container">
+        <h2 class="sr-only">Published Health and Recovery Guides</h2>
         <div class="cards-grid-3">{''.join(cards)}</div>
         <div class="callout" style="margin-top:2.2rem;">
           <strong>Medical Disclaimer</strong>
@@ -690,7 +749,18 @@ def build_blog() -> list[tuple[str, str, str]]:
             body_html=body,
             page_group="blog-hub",
             active_nav="blog",
-            ld_graph=[clinic_ref_ld(), breadcrumb_ld(bc)],
+            ld_graph=[
+                clinic_ref_ld(),
+                webpage_ld("blog/", "Physiotherapy & Health Blog | Nirvana Kathmandu Recovery Guides", "Read evidence-informed physiotherapy, stroke recovery, fracture healing, back pain, frozen shoulder, and home-visit care guides written for patients in Nepal.", page_type="CollectionPage"),
+                breadcrumb_ld(bc),
+                {
+                    "@type": "Blog",
+                    "@id": f"{BASE_URL}/blog/#blog",
+                    "name": "Nirvana Physiotherapy Health & Recovery Blog",
+                    "url": abs_url("blog/"),
+                    "publisher": {"@id": f"{BASE_URL}/#clinic"},
+                },
+            ],
         ),
     )
     urls.append(("blog/", "0.8", "weekly"))
@@ -792,6 +862,7 @@ def build_blog() -> list[tuple[str, str, str]]:
 
         ld = [
             clinic_ref_ld(),
+            webpage_ld(rel, a["title"], a["description"]),
             breadcrumb_ld(bc),
             {
                 "@type": "BlogPosting",
@@ -800,10 +871,11 @@ def build_blog() -> list[tuple[str, str, str]]:
                 "image": f"{BASE_URL}/assets/images/{a['image']}",
                 "datePublished": a["published"],
                 "dateModified": a["updated"],
-                "author": {"@type": "Person", "name": author["name"]},
-                "reviewedBy": {"@type": "Person", "name": reviewer["name"]},
+                "author": person_ld(a["author_id"]),
+                "reviewedBy": person_ld(a["reviewer_id"]),
                 "publisher": {"@id": f"{BASE_URL}/#clinic"},
-                "mainEntityOfPage": {"@type": "WebPage", "@id": abs_url(rel)},
+                "mainEntityOfPage": {"@id": f"{abs_url(rel)}#webpage"},
+                "isPartOf": {"@id": f"{BASE_URL}/blog/#blog"},
                 "inLanguage": "en",
             },
         ]
@@ -820,6 +892,7 @@ def build_blog() -> list[tuple[str, str, str]]:
                 og_type="article",
                 og_image=f"{BASE_URL}/assets/images/{a['image']}",
                 og_image_alt=a["image_alt"],
+                preload_image=f"{prefix}assets/images/{a['image'].rsplit('.', 1)[0]}.avif",
                 ld_graph=ld,
                 active_nav="blog",
             ),
@@ -882,7 +955,12 @@ def build_trust_pages() -> list[tuple[str, str, str]]:
             body_html=about_body,
             page_group="about",
             active_nav="about",
-            ld_graph=[clinic_ref_ld(), breadcrumb_ld(bc)],
+            preload_image=f"{prefix}assets/images/hero-sanctuary.avif",
+            ld_graph=[
+                clinic_ref_ld(),
+                webpage_ld("about/", "About Us | Nirvana Physiotherapy, Acupuncture & Cupping — Gangabu", "Learn about Nirvana Physiotherapy, Acupuncture, Naturopathy & Cupping in Gangabu, Kathmandu — our care philosophy, hygiene protocols, and home visit standards.", page_type="AboutPage"),
+                breadcrumb_ld(bc),
+            ],
         ),
     )
     urls.append(("about/", "0.8", "monthly"))
@@ -918,14 +996,7 @@ def build_trust_pages() -> list[tuple[str, str, str]]:
               </div>
             </div>
           </article>""")
-        p_ld.append({
-            "@type": "Person",
-            "name": p["name"],
-            "jobTitle": p["jobTitle"],
-            "telephone": p["telephone"],
-            "knowsLanguage": p["languages"],
-            "worksFor": {"@id": f"{BASE_URL}/#clinic"},
-        })
+        p_ld.append(person_ld(pid))
 
     prac_body = f"""
     <section class="page-hero">
@@ -951,11 +1022,16 @@ def build_trust_pages() -> list[tuple[str, str, str]]:
             rel_path="practitioners/",
             prefix=prefix,
             title="Our Practitioners | Dr. Bimal Poudel & Dr. Binod Poudel — Nirvana",
-            description="Meet Dr. Bimal Poudel and Dr. Binod Poudel at Nirvana Physiotherapy, Acupuncture, Naturopathy & Cupping in Gangabu, Kathmandu. Direct phone & booking.",
+            description="Meet Dr. Bimal Poudel and Dr. Binod Poudel — physiotherapists in Gangabu, Kathmandu offering clinic and home visit acupuncture, naturopathy & cupping.",
             body_html=prac_body,
             page_group="practitioners",
             active_nav="practitioners",
-            ld_graph=[clinic_ref_ld(), breadcrumb_ld(bc), *p_ld],
+            ld_graph=[
+                clinic_ref_ld(),
+                webpage_ld("practitioners/", "Our Practitioners | Dr. Bimal Poudel & Dr. Binod Poudel — Nirvana", "Meet Dr. Bimal Poudel and Dr. Binod Poudel — physiotherapists in Gangabu, Kathmandu offering clinic and home visit acupuncture, naturopathy & cupping."),
+                breadcrumb_ld(bc),
+                *p_ld,
+            ],
         ),
     )
     urls.append(("practitioners/", "0.8", "monthly"))
@@ -989,7 +1065,7 @@ def build_trust_pages() -> list[tuple[str, str, str]]:
             <a href="{prefix}#booking" class="btn btn-primary">Book Online Slot</a>
             <a href="{e(wa_link('Hello Nirvana Physiotherapy, I would like to book an appointment or ask about home visit availability.'))}" class="btn btn-whatsapp" target="_blank" rel="noopener">Chat on WhatsApp</a>
           </div>
-          <h3>Home Visit Service Areas</h3>
+          <h2 style="font-size:1.25rem;">Home Visit Service Areas</h2>
           <div class="chip-grid" style="margin-top:0.75rem;">{areas_chips}</div>
         </div>
         <div>
@@ -1014,7 +1090,11 @@ def build_trust_pages() -> list[tuple[str, str, str]]:
             body_html=contact_body,
             page_group="contact",
             active_nav="contact",
-            ld_graph=[clinic_ref_ld(), breadcrumb_ld(bc), {"@type": "ContactPage", "name": "Contact Nirvana Physiotherapy", "url": abs_url("contact/")}],
+            ld_graph=[
+                clinic_ref_ld(),
+                breadcrumb_ld(bc),
+                webpage_ld("contact/", "Contact Us & Map | Nirvana Physiotherapy Gangabu, Kathmandu", "Phone numbers, WhatsApp, email, opening hours, Google Maps link, and Kathmandu Valley home visit coverage for Nirvana Physiotherapy in Gangabu.", page_type="ContactPage"),
+            ],
         ),
     )
     urls.append(("contact/", "0.8", "monthly"))
@@ -1027,9 +1107,9 @@ def build_trust_pages() -> list[tuple[str, str, str]]:
             "How Nirvana Physiotherapy, Acupuncture, Naturopathy & Cupping handles booking details, browser localStorage, contact messages, and optional analytics.",
             "Privacy Policy",
             [
-                ("Information You Enter on This Website", "Our appointment booking form and contact form are hosted as a static website on GitHub Pages. When you submit a reservation on the homepage, your booking details are saved locally in your browser's localStorage so you can view, print receipts, download a calendar invite (.ics), or cancel later. We do not operate a hidden backend database storing your medical records on this website."),
+                ("Information You Enter on This Website", "Our appointment booking form and contact form are hosted as a static website at nirvanahomephysio.com. When you submit a reservation on the homepage, your booking details are saved locally in your browser's localStorage so you can view, print receipts, download a calendar invite (.ics), or cancel later. We do not operate a hidden backend database storing your medical records on this website."),
                 ("WhatsApp, Phone & Email Communications", "When you tap WhatsApp confirmation, call us directly, or send an email, your message goes through your chosen communication provider (WhatsApp, telephone carrier, or email service). Please avoid sharing unnecessary sensitive medical images or ID documents over public channels."),
-                ("Optional Analytics Privacy", "This website includes an optional Google Analytics 4 (GA4) integration that is disabled by default until explicitly enabled by the clinic owner. When enabled, it respects browser Do Not Track signals and only logs non-sensitive interaction events (such as tapping a call or WhatsApp button or submitting a form). Names, phone numbers, emails, addresses, symptoms, and medical notes are never sent to analytics services."),
+                ("Optional Analytics Privacy", "This website includes an optional Google Analytics 4 (GA4) integration that is disabled by default until explicitly enabled by the clinic owner. When enabled, it respects browser Do Not Track signals and only logs non-sensitive interaction events (such as tapping a call, WhatsApp, appointment, or home-visit button, or submitting a form). Names, phone numbers, emails, addresses, symptoms, and medical notes are never sent to analytics services."),
                 ("Contact for Privacy Questions", f"If you have questions about how your information is handled, email us at {ORG['email']} or call +977 9810393907.")
             ]
         ),
@@ -1086,7 +1166,7 @@ def build_trust_pages() -> list[tuple[str, str, str]]:
                 description=desc,
                 body_html=body,
                 page_group="legal",
-                ld_graph=[clinic_ref_ld(), breadcrumb_ld(bc)],
+                ld_graph=[clinic_ref_ld(), webpage_ld(rel, title, desc), breadcrumb_ld(bc)],
             ),
         )
         urls.append((rel, "0.3", "yearly"))
@@ -1218,10 +1298,12 @@ def build_nepali_and_404() -> list[tuple[str, str, str]]:
             page_group="ne-home",
             lang="ne",
             active_nav="home",
+            preload_image=f"{prefix}assets/images/hero-sanctuary.avif",
             hreflangs=[("en", ""), ("ne", "ne/"), ("x-default", "")],
             ld_graph=[
-                {**clinic_ref_ld(), "inLanguage": "ne"},
-                {"@type": "WebSite", "url": abs_url("ne/"), "name": SITE_NAME, "inLanguage": "ne"},
+                clinic_ref_ld(),
+                {"@type": "WebSite", "url": abs_url("ne/"), "name": SITE_NAME, "inLanguage": "ne", "publisher": {"@id": f"{BASE_URL}/#clinic"}},
+                webpage_ld("ne/", "काठमाडौंमा फिजियोथेरापी | घरमै सेवा — निर्वाण गोंगबु", "काठमाडौंमा फिजियोथेरापी, घरमै फिजियोथेरापी सेवा, स्ट्रोक पुनर्स्थापना, कम्मर दुखाइको फिजियोथेरापी, एक्युपञ्चर र कपिङ — गोंगबु, चिया तन्त्र नजिक।", lang="ne"),
             ],
         ),
     )
@@ -1282,14 +1364,18 @@ def build_nepali_and_404() -> list[tuple[str, str, str]]:
         render_shell(
             rel_path="ne/services/",
             prefix=prefix,
-            title="सेवा र शुल्कहरू | काठमाडौंमा फिजियोथेरापी, एक्युपञ्चर र कपिङ — निर्वाण",
+            title="सेवा र शुल्कहरू | फिजियोथेरापी काठमाडौं — निर्वाण",
             description="निर्वाण फिजियोथेरापी गोंगबु र घरमै सेवाको स्पष्ट नेपाली रुपैयाँ शुल्क — अर्थोपेडिक, स्ट्रोक पुनर्स्थापना, कम्मर दुखाइ, एक्युपञ्चर र कपिङ।",
             body_html=ne_svc_body,
             page_group="ne-services",
             lang="ne",
             active_nav="services",
             hreflangs=[("en", "services/"), ("ne", "ne/services/"), ("x-default", "services/")],
-            ld_graph=[clinic_ref_ld(), breadcrumb_ld(bc_ne)],
+            ld_graph=[
+                clinic_ref_ld(),
+                webpage_ld("ne/services/", "सेवा र शुल्कहरू | फिजियोथेरापी काठमाडौं — निर्वाण", "निर्वाण फिजियोथेरापी गोंगबु र घरमै सेवाको स्पष्ट नेपाली रुपैयाँ शुल्क — अर्थोपेडिक, स्ट्रोक पुनर्स्थापना, कम्मर दुखाइ, एक्युपञ्चर र कपिङ।", lang="ne"),
+                breadcrumb_ld(bc_ne),
+            ],
         ),
     )
     urls.append(("ne/services/", "0.8", "monthly"))

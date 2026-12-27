@@ -27,6 +27,7 @@ class SEOParser(HTMLParser):
         self.metas: list[dict[str, str]] = []
         self.links: list[dict[str, str]] = []
         self.h1_count = 0
+        self.headings: list[int] = []
         self.imgs: list[dict[str, str]] = []
         self.anchors: list[str] = []
         self.sources: list[str] = []
@@ -46,8 +47,11 @@ class SEOParser(HTMLParser):
             self.metas.append(a)
         elif t == "link":
             self.links.append(a)
-        elif t == "h1":
-            self.h1_count += 1
+        elif t in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            lvl = int(t[1])
+            self.headings.append(lvl)
+            if lvl == 1:
+                self.h1_count += 1
         elif t == "img":
             self.imgs.append(a)
         elif t == "a" and "href" in a:
@@ -114,8 +118,13 @@ def main() -> None:
     for hf in html_files:
         rel_str = str(hf.relative_to(ROOT))
         is_404 = rel_str == "404.html"
+        raw_html = hf.read_text(encoding="utf-8")
         p = SEOParser()
-        p.feed(hf.read_text(encoding="utf-8"))
+        p.feed(raw_html)
+
+        # Legacy GitHub Pages references check
+        if "github.io" in raw_html.lower():
+            errors.append(f"[{rel_str}] Legacy github.io reference found")
 
         # Language
         if not p.lang:
@@ -129,15 +138,19 @@ def main() -> None:
             errors.append(f"[{rel_str}] Duplicate title with {titles[title].relative_to(ROOT)}: {title}")
         else:
             titles[title] = hf
+            if len(title) > 65:
+                warnings.append(f"[{rel_str}] Title > 65 chars ({len(title)}): {title}")
 
         # Description
         desc = next((m.get("content", "").strip() for m in p.metas if m.get("name", "").lower() == "description"), "")
         if not desc:
             errors.append(f"[{rel_str}] Missing meta description")
         elif desc in descs:
-            errors.append(f"[{rel_str}] Duplicate description with {descs[descs_key := desc].relative_to(ROOT)}")
+            errors.append(f"[{rel_str}] Duplicate description with {descs[desc].relative_to(ROOT)}")
         else:
             descs[desc] = hf
+            if len(desc) > 160:
+                warnings.append(f"[{rel_str}] Meta description > 160 chars ({len(desc)})")
 
         # Robots
         robots = next((m.get("content", "").lower() for m in p.metas if m.get("name", "").lower() == "robots"), "")
@@ -154,6 +167,8 @@ def main() -> None:
             errors.append(f"[{rel_str}] Missing canonical URL")
         elif not canon.startswith("https://"):
             errors.append(f"[{rel_str}] Canonical is not absolute HTTPS: {canon}")
+        elif not canon.startswith(f"{BASE_URL}/"):
+            errors.append(f"[{rel_str}] Canonical does not match baseUrl {BASE_URL}: {canon}")
         else:
             if not is_404:
                 canonicals[canon] = hf
@@ -167,10 +182,17 @@ def main() -> None:
                 errors.append(f"[{rel_str}] Missing {req}")
         if og_props.get("og:image") and not og_props["og:image"].startswith("https://"):
             errors.append(f"[{rel_str}] og:image is not absolute HTTPS: {og_props['og:image']}")
+        if canon and og_props.get("og:url") and canon != og_props["og:url"]:
+            errors.append(f"[{rel_str}] og:url does not match canonical: {og_props['og:url']} != {canon}")
 
-        # H1
+        # H1 & Heading Hierarchy
         if p.h1_count != 1:
             errors.append(f"[{rel_str}] Expected exactly 1 <h1>, found {p.h1_count}")
+        prev_lvl = 0
+        for lvl in p.headings:
+            if prev_lvl and lvl > prev_lvl + 1:
+                errors.append(f"[{rel_str}] Heading level skip: h{prev_lvl} -> h{lvl}")
+            prev_lvl = lvl
 
         # JSON-LD
         for idx, block in enumerate(p.ld_blocks):
@@ -212,16 +234,19 @@ def main() -> None:
             if target and not target.exists():
                 errors.append(f"[{rel_str}] Broken script: {s_src}")
 
-        # Internal links
+        # Internal links & insecure HTTP check
         for href in p.anchors:
             link_count += 1
+            if href.strip().lower().startswith("http://"):
+                errors.append(f"[{rel_str}] Insecure http:// link: {href}")
             target = resolve_local(hf, href)
             if target and not target.exists():
                 errors.append(f"[{rel_str}] Broken internal link: {href} -> {target}")
 
     # Sitemap validation
     sm_path = ROOT / "sitemap.xml"
-    sm_locs: set[str] = set()
+    sm_locs: list[str] = []
+    sm_set: set[str] = set()
     if not sm_path.exists():
         errors.append("Missing sitemap.xml")
     else:
@@ -229,15 +254,23 @@ def main() -> None:
         root = tree.getroot()
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         for loc_el in root.findall(".//s:loc", ns):
-            sm_locs.add(loc_el.text.strip())
+            loc = loc_el.text.strip()
+            sm_locs.append(loc)
+            if loc in sm_set:
+                errors.append(f"Duplicate URL in sitemap.xml: {loc}")
+            sm_set.add(loc)
+            if not loc.startswith(f"{BASE_URL}/"):
+                errors.append(f"Sitemap URL does not match baseUrl {BASE_URL}: {loc}")
+            if not loc.endswith("/") and not loc.endswith(".html"):
+                errors.append(f"Sitemap URL missing trailing slash: {loc}")
         # Ensure every canonical indexable page is in sitemap
-        missing_in_sm = set(canonicals.keys()) - sm_locs
-        extra_in_sm = sm_locs - set(canonicals.keys())
+        missing_in_sm = set(canonicals.keys()) - sm_set
+        extra_in_sm = sm_set - set(canonicals.keys())
         for m in sorted(missing_in_sm):
             errors.append(f"Canonical missing from sitemap.xml: {m}")
         for ex in sorted(extra_in_sm):
             errors.append(f"Sitemap URL has no matching canonical HTML page: {ex}")
-        if any("404.html" in u for u in sm_locs):
+        if any("404.html" in u for u in sm_set):
             errors.append("404.html should not be in sitemap.xml")
 
     # Robots.txt check
@@ -248,10 +281,12 @@ def main() -> None:
         rb = robots_path.read_text(encoding="utf-8")
         if f"Sitemap: {BASE_URL}/sitemap.xml" not in rb:
             errors.append("robots.txt missing absolute Sitemap directive")
+        if "github.io" in rb.lower():
+            errors.append("robots.txt contains legacy github.io URL")
 
     # Summary
     print(f"Scanned HTML files: {len(html_files)}")
-    print(f"Indexable canonical URLs: {len(canonicals)} | Sitemap URLs: {len(sm_locs)}")
+    print(f"Indexable canonical URLs: {len(canonicals)} | Sitemap URLs: {len(sm_set)}")
     print(f"Validated JSON-LD blocks: {ld_count}")
     print(f"Checked images: {img_count} | Checked anchor refs: {link_count}")
     print(f"Errors: {len(errors)} | Warnings: {len(warnings)}")

@@ -37,7 +37,8 @@ html[lang="ne"] body {
 html[lang="ne"] h1,
 html[lang="ne"] h2,
 html[lang="ne"] h3,
-html[lang="ne"] h4 {
+html[lang="ne"] h4,
+html[lang="ne"] .footer-heading {
   font-family: "Noto Sans Devanagari", "Fraunces", Georgia, serif;
   line-height: 1.3;
   letter-spacing: 0;

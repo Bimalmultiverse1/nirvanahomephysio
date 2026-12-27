@@ -4,9 +4,9 @@ ARTICLES = [
     {
         "slug": "physiotherapy-after-stroke-guide",
         "category": "Stroke & Neuro Rehab",
-        "title": "Physiotherapy After Stroke: Rehabilitation Guide | Nirvana Kathmandu",
+        "title": "Physiotherapy After Stroke Guide | Nirvana Kathmandu",
         "h1": "Physiotherapy After Stroke: Rehabilitation Guide",
-        "description": "A practical, evidence-informed guide to physiotherapy after stroke for families in Kathmandu — covering early mobility, home safety, balance, and caregiver support.",
+        "description": "Evidence-informed guide to physiotherapy after stroke for Kathmandu families — covering early mobility, balance, home safety & caregiver support.",
         "excerpt": "How structured, patient-paced physiotherapy supports mobility, balance, and safer daily living during stroke recovery at home or clinic.",
         "author_id": "dr-bimal",
         "reviewer_id": "dr-binod",
@@ -79,7 +79,7 @@ ARTICLES = [
     {
         "slug": "physiotherapy-after-orthopedic-surgery",
         "category": "Post-Surgical Rehab",
-        "title": "Physiotherapy After Orthopedic Surgery | Recovery Roadmap — Nirvana",
+        "title": "Physiotherapy After Orthopedic Surgery | Nirvana",
         "h1": "Physiotherapy After Orthopedic Surgery",
         "description": "What to expect from post-operative physiotherapy after knee replacement, hip replacement, ACL repair, or fracture fixation in Kathmandu.",
         "excerpt": "How structured, surgeon-guided rehabilitation helps control swelling, prevent stiffness, and rebuild safe everyday independence after surgery.",
@@ -184,7 +184,7 @@ ARTICLES = [
     {
         "slug": "home-physiotherapy-vs-clinic-physiotherapy",
         "category": "Home Care",
-        "title": "Home Physiotherapy vs Clinic Physiotherapy | Which Should You Choose?",
+        "title": "Home vs Clinic Physiotherapy in Kathmandu | Nirvana",
         "h1": "Home Physiotherapy vs Clinic Physiotherapy",
         "description": "Compare home visit physiotherapy and clinic visits in Kathmandu across comfort, safety, equipment, cost, and recovery goals.",
         "excerpt": "A practical side-by-side comparison to help Kathmandu patients and families choose between clinic appointments and doorstep rehabilitation.",
@@ -203,7 +203,7 @@ ARTICLES = [
                 "Home visit physiotherapy shines when travel increases pain, risk, or family stress — such as after stroke, knee or hip replacement, fractures, severe acute back spasms, or elderly mobility decline. Practicing transfers, stairs, and walking directly inside your own home also helps functional habits stick immediately."
             ]),
             ("Equipment, Hygiene & Cost Comparison", [
-                "At Nirvana, every home visit uses the same single-use sterile acupuncture needles, sanitized cupping sets, portable TENS/electro-acupuncture unit, resistance bands, and tapping supplies found in the clinic. Home visits include a clear zone-based round-trip travel fee across Kathmandu Valley (Rs. 300–750) in addition to the home session rate.",
+                "At Nirvana, every home visit uses the same single-use sterile acupuncture needles, sanitized cupping sets, portable TENS/electro-acupuncture unit, resistance bands, and taping supplies found in the clinic. Home visits include a clear zone-based round-trip travel fee across Kathmandu Valley (Rs. 300–750) in addition to the home session rate.",
                 "Many patients use a hybrid approach: starting with home visits during acute recovery and transitioning to clinic sessions once traveling becomes easy."
             ])
         ],

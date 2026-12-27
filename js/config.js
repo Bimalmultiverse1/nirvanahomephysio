@@ -14,8 +14,8 @@ window.NIRVANA_CONFIG = {
   baseUrl: "https://nirvanahomephysio.com",
   basePath: "",
 
-  // Optional privacy-conscious Google Analytics 4 Measurement ID (e.g. "G-XXXXXXXXXX").
-  // Leave blank "" to disable analytics completely (zero cookies, zero external requests).
+  // Optional privacy-conscious Google Analytics 4 Measurement ID (replace with your real ID, e.g. "G-AB12CD34EF").
+  // Blank "" or placeholder "G-XXXXXXXXXX" keeps analytics disabled (zero cookies, zero external requests).
   ga4MeasurementId: "",
 
   // Real contact details

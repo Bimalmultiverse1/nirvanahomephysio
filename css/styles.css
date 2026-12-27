@@ -1689,13 +1689,15 @@ textarea {
   max-width: 34ch;
 }
 
-.site-footer h4 {
+.site-footer h4,
+.site-footer .footer-heading {
   font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: #fff;
+  margin-top: 0;
   margin-bottom: 1rem;
 }
 

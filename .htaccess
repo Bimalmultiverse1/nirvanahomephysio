@@ -1,0 +1,53 @@
+# Nirvana Physiotherapy, Acupuncture, Naturopathy & Cupping
+# LiteSpeed / Apache SEO, Redirects, Custom 404, Security Headers & Caching
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+# Canonical host (non-www) and HTTPS in a single 301 redirect hop
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Redirect www (HTTP or HTTPS) -> https://nirvanahomephysio.com
+  RewriteCond %{HTTP_HOST} ^www\.nirvanahomephysio\.com$ [NC]
+  RewriteRule ^ https://nirvanahomephysio.com%{REQUEST_URI} [R=301,L]
+
+  # Redirect remaining HTTP -> HTTPS (safe behind proxies too)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://nirvanahomephysio.com%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# Defense-in-depth: block dotfiles (except .well-known) and internal repo files
+<IfModule mod_authz_core.c>
+  <FilesMatch "^(?!\.well-known)(?:seo\.config\.json|README\.md|SEO-MAINTENANCE\.md|\.gitignore|\.gitattributes|\.nojekyll)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteRule ^(?:scripts|\.git|\.github)(?:/|$) - [F,L]
+  RewriteRule ^\.(?!well-known/) - [F,L]
+</IfModule>
+
+# Security headers (preserves OpenStreetMap iframe & Google Fonts)
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
+
+# Browser caching tuned for static assets & fresh HTML updates
+<IfModule mod_headers.c>
+  <FilesMatch "\.(?:avif|webp|jpe?g|png|gif|svg|ico|woff2?)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(?:css|js|webmanifest)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(?:html|xml|txt)$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+</IfModule>
