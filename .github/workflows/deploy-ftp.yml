@@ -47,35 +47,93 @@ jobs:
               echo "::error::FTP_SERVER must be a hostname only (do not include ftp:// or ftps://)."
               exit 1
               ;;
+            */*)
+              echo "::error::FTP_SERVER must be a hostname only (do not include a path)."
+              exit 1
+              ;;
           esac
           echo "All required FTP secrets are present and non-empty."
 
-      - name: Deploy website files via explicit FTPS
-        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          security: strict
-          local-dir: ./
-          server-dir: ./
-          state-name: .ftp-deploy-sync-state.json
-          dangerous-clean-slate: false
-          dry-run: ${{ inputs.dry_run || false }}
-          log-level: standard
-          timeout: 60000
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
-            .nojekyll
-            README.md
-            SEO-MAINTENANCE.md
-            seo.config.json
-            scripts/**
-            **/__pycache__/**
-            **/*.pyc
-            **/.DS_Store
-            Thumbs.db
+      - name: Install lftp
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp
+
+      - name: Deploy website files via explicit FTPS (strict TLS with SNI)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          set -euo pipefail
+
+          # Using lftp instead of SamKirkland/FTP-Deploy-Action@v4.4.0 because
+          # the action's bundled basic-ftp does not pass TLS servername (SNI)
+          # on AUTH TLS upgrade, causing Pure-FTPd to serve the wrong cert.
+          LFTP_SCRIPT="$(mktemp)"
+          chmod 600 "$LFTP_SCRIPT"
+          trap 'rm -f "$LFTP_SCRIPT"' EXIT
+
+          python3 - "$LFTP_SCRIPT" <<'PY'
+          import os, sys
+
+          def lftp_quote(val: str) -> str:
+              return '"' + val.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n').replace('\r', '\\r') + '"'
+
+          script_path = sys.argv[1]
+          host = os.environ["FTP_SERVER"].strip()
+          user = os.environ["FTP_USERNAME"]
+          password = os.environ["FTP_PASSWORD"]
+          dry_run = os.environ.get("DRY_RUN", "false").lower() == "true"
+
+          mirror_flags = [
+              "--reverse",
+              "--verbose=1",
+              "--no-perms",
+              "--no-umask",
+              "--parallel=2",
+          ]
+          if dry_run:
+              mirror_flags.append("--dry-run")
+
+          excludes = [
+              r"^\.git(/|$)",
+              r"^\.github(/|$)",
+              r"^\.gitignore$",
+              r"^\.gitattributes$",
+              r"^\.nojekyll$",
+              r"^README\.md$",
+              r"^SEO-MAINTENANCE\.md$",
+              r"^seo\.config\.json$",
+              r"^scripts(/|$)",
+              r"(^|/)__pycache__(/|$)",
+              r"\.pyc$",
+              r"(^|/)\.DS_Store$",
+              r"(^|/)Thumbs\.db$",
+              r"(^|/)node_modules(/|$)",
+          ]
+          exclude_args = " ".join(f"-x {lftp_quote(pat)}" for pat in excludes)
+
+          lines = [
+              "set cmd:fail-exit yes",
+              "set cmd:trace no",
+              "set ftp:passive-mode true",
+              "set ftp:ssl-allow true",
+              "set ftp:ssl-force true",
+              "set ftp:ssl-protect-data true",
+              "set ssl:verify-certificate yes",
+              "set ssl:check-hostname yes",
+              "set net:max-retries 3",
+              "set net:timeout 30",
+              "set net:reconnect-interval-base 5",
+              f"open -p 21 -u {lftp_quote(user)},{lftp_quote(password)} {lftp_quote('ftp://' + host)}",
+              f"mirror {' '.join(mirror_flags)} {exclude_args} ./ .",
+              "quit",
+          ]
+
+          with open(script_path, "w", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+          PY
+
+          lftp --norc -f "$LFTP_SCRIPT"
