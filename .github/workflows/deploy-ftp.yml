@@ -1,0 +1,81 @@
+name: Deploy Nirvana Physiotherapy to Himalayan Hosting (FTPS)
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview deployment changes without uploading files"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "himalayan-ftp-deploy"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to public_html via FTPS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required FTP secrets are configured
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          missing=0
+          for var in FTP_SERVER FTP_USERNAME FTP_PASSWORD; do
+            if [ -z "${!var}" ]; then
+              echo "::error::Missing required GitHub secret: ${var}"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            exit 1
+          fi
+          case "$FTP_SERVER" in
+            *://*)
+              echo "::error::FTP_SERVER must be a hostname only (do not include ftp:// or ftps://)."
+              exit 1
+              ;;
+          esac
+          echo "All required FTP secrets are present and non-empty."
+
+      - name: Deploy website files via explicit FTPS
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          security: strict
+          local-dir: ./
+          server-dir: ./
+          state-name: .ftp-deploy-sync-state.json
+          dangerous-clean-slate: false
+          dry-run: ${{ inputs.dry_run || false }}
+          log-level: standard
+          timeout: 60000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            .nojekyll
+            README.md
+            SEO-MAINTENANCE.md
+            seo.config.json
+            scripts/**
+            **/__pycache__/**
+            **/*.pyc
+            **/.DS_Store
+            Thumbs.db
