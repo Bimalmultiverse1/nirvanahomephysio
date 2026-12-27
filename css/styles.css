@@ -1919,6 +1919,8 @@ textarea {
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--sage);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .status-pill {
@@ -2079,6 +2081,46 @@ textarea {
   .team-photo {
     aspect-ratio: 4 / 3.4;
     min-height: 0;
+  }
+
+  .header-inner {
+    gap: 0.5rem;
+  }
+
+  .brand {
+    flex-shrink: 1;
+    min-width: 0;
+    gap: 0.5rem;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-name {
+    font-size: 1.12rem;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .bookings-btn {
+    padding: 0.5rem 0.65rem;
+  }
+
+  .bookings-btn > span:not(.badge-count) {
+    display: none;
+  }
+
+  .menu-toggle {
+    flex-shrink: 0;
   }
 
   .header-actions .btn-primary {

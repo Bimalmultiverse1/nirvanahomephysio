@@ -18,7 +18,6 @@
     bookMode: "clinic",
     selectedSlot: "",
     activeGuide: "clinic",
-    staffUnlocked: false,
     staffFilterStatus: "all",
     staffSearch: "",
     lastConfirmedBooking: null
@@ -1143,31 +1142,6 @@
 
   function renderStaffPortal() {
     const body = $("#staffModalBody");
-    if (!state.staffUnlocked) {
-      body.innerHTML = `
-        <div class="staff-notice">
-          <strong>Free Static Hosting Mode:</strong> Bookings are stored in this browser's localStorage. For shared multi-device clinic inbox emails, add a free Web3Forms key in <code>js/config.js</code>. Demo PIN: <strong>${esc(CFG.staffPin)}</strong>
-        </div>
-        <form id="staffLoginForm" style="display:grid;gap:0.85rem;max-width:340px;">
-          <div class="field">
-            <label for="staffPinInput">Enter Clinic Staff PIN</label>
-            <input type="password" id="staffPinInput" placeholder="••••" required>
-          </div>
-          <div class="form-error" id="staffPinErr">Incorrect PIN. Try again.</div>
-          <button type="submit" class="btn btn-primary btn-sm">Unlock Staff Portal</button>
-        </form>`;
-      $("#staffLoginForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        if ($("#staffPinInput").value === CFG.staffPin) {
-          state.staffUnlocked = true;
-          renderStaffPortal();
-        } else {
-          $("#staffPinErr").classList.add("show");
-        }
-      });
-      return;
-    }
-
     const all = getBookings();
     const inquiries = getInquiries();
     const active = all.filter((b) => b.status !== "cancelled");
@@ -1187,6 +1161,9 @@
     });
 
     body.innerHTML = `
+      <div class="staff-notice">
+        <strong>Local Browser Only — No Server Authentication:</strong> Because this is a static website without a backend server or shared database, password or PIN protection cannot be securely enforced in frontend JavaScript. This tool only shows bookings and inquiries stored in <em>this browser's</em> localStorage and does not grant access to any shared clinic or patient records.
+      </div>
       <div class="staff-stats">
         <div class="staff-stat"><strong>${all.length}</strong><span>Total Bookings</span></div>
         <div class="staff-stat"><strong>${active.length}</strong><span>Active Visits</span></div>
@@ -1206,7 +1183,6 @@
         </div>
         <div style="display:flex;gap:0.5rem;">
           <button type="button" class="btn btn-secondary btn-sm" id="staffExportBtn">Export CSV</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="staffLockBtn">Lock</button>
         </div>
       </div>
       <div style="display:grid;gap:0.75rem;">
@@ -1270,10 +1246,6 @@
       renderStaffPortal();
     });
     $("#staffExportBtn").addEventListener("click", exportBookingsCSV);
-    $("#staffLockBtn").addEventListener("click", () => {
-      state.staffUnlocked = false;
-      renderStaffPortal();
-    });
     $$("[data-staff-status]", body).forEach((sel) => {
       sel.addEventListener("change", () => {
         const allList = getBookings();

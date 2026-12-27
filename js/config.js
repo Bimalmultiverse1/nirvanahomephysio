@@ -53,9 +53,6 @@ window.NIRVANA_CONFIG = {
   // Leave blank "" to use WhatsApp & Email app handoff directly (works with zero setup).
   web3formsKey: "",
 
-  // Demo PIN for the local browser Staff Portal (change before sharing publicly)
-  staffPin: "1234",
-
   // Home Visit Service Zones & Travel Charges (NPR)
   homeZones: [
     {

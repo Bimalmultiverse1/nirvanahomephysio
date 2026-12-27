@@ -19,7 +19,7 @@ window.NIRVANA_DATA = {
       homeAvailable: true,
       featured: true,
       practitionerId: "dr-bimal",
-      summary: "One-on-one posture assessment, manual joint mobilization, myofascial release, and a progressive home exercise routine designed to resolve the root cause of pain.",
+      summary: "One-on-one posture assessment, manual joint mobilization, myofascial release, and a progressive home exercise routine designed to address contributing movement and muscle factors behind pain.",
       benefits: [
         "Hands-on spinal and peripheral joint mobilization",
         "Pain-relief modalities (TENS/ultrasound when indicated)",
@@ -86,7 +86,7 @@ window.NIRVANA_DATA = {
       category: "acupuncture",
       categoryLabel: "Acupuncture",
       title: "Classic Pain & Nerve Acupuncture",
-      subtitle: "Sterile single-use fine needles for sciatica, migraines & tension",
+      subtitle: "Sterile single-use fine needles as supportive pain & tension care",
       image: "assets/images/service-acupuncture.jpg",
       duration: 45,
       clinicPrice: 1100,
@@ -94,12 +94,12 @@ window.NIRVANA_DATA = {
       homeAvailable: true,
       featured: true,
       practitionerId: "dr-binod",
-      summary: "Ultra-fine sterile needles stimulate calm nerve signaling, boost local microcirculation, and trigger natural endorphin release without heavy medication.",
+      summary: "Ultra-fine sterile single-use needles used as a complementary therapy that may help ease certain types of pain and muscle tension alongside medical care.",
       benefits: [
         "100% single-use, sealed sterile stainless-steel needles",
-        "Effective for sciatica, migraine, cervical pain & Bell's palsy",
-        "Gentle, deeply relaxing 25-minute resting phase",
-        "Safe complement to prescribed medical treatment"
+        "Commonly requested for chronic pain, headaches & neck tension",
+        "Gentle, calm 25-minute resting phase",
+        "Complementary option alongside prescribed medical care"
       ],
       flow: "10 min pulse & symptom intake · 25 min resting acupuncture · 10 min calming tea & advice",
       caution: "Eat a light meal 1–2 hours before your session. Avoid heavy alcohol the same day."
@@ -111,7 +111,7 @@ window.NIRVANA_DATA = {
       category: "acupuncture",
       categoryLabel: "Acupuncture",
       title: "Electro-Acupuncture Therapy",
-      subtitle: "Low-frequency stimulation for stubborn nerve & chronic pain",
+      subtitle: "Low-frequency stimulation as supportive care for chronic pain",
       image: "assets/images/service-acupuncture.jpg",
       duration: 50,
       clinicPrice: 1400,
@@ -119,11 +119,11 @@ window.NIRVANA_DATA = {
       homeAvailable: true,
       featured: false,
       practitionerId: "dr-binod",
-      summary: "Pairs traditional acupuncture points with gentle, adjustable micro-pulses to awaken sluggish nerves and quiet chronic lower back or facial nerve discomfort.",
+      summary: "Pairs traditional acupuncture points with gentle, adjustable micro-pulses as a supportive therapy for persistent nerve or muscular discomfort.",
       benefits: [
         "Controlled gentle pulses adjusted to your exact comfort",
-        "Widely used for Bell's palsy, neuropathy & chronic back pain",
-        "Promotes stronger muscle fiber recovery",
+        "Sometimes requested alongside care for chronic pain or nerve symptoms",
+        "Tailored to individual comfort alongside active exercises",
         "Portable unit available for home visits"
       ],
       flow: "10 min nerve assessment · 30 min electro-acupuncture · 10 min gentle aftercare",
@@ -169,12 +169,12 @@ window.NIRVANA_DATA = {
       homeAvailable: true,
       featured: true,
       practitionerId: "dr-binod",
-      summary: "Creates gentle negative pressure over tight muscles to lift restricted fascia, flush stagnant tension, and restore smooth circulation across the back and shoulders.",
+      summary: "Creates gentle negative pressure over tight muscles to lift surface tissue and increase local blood flow. Evidence for pain relief is mixed; offered as a complementary comfort option.",
       benefits: [
-        "Rapid relief for stubborn upper-back & desk-posture knots",
-        "Includes gliding oil cupping for smooth muscle release",
+        "Complementary option for tight upper-back & shoulder muscles",
+        "Includes gliding oil cupping for smooth muscle relaxation",
         "Sterilized glass or medical-grade silicone cups",
-        "Zero downtime — light circular marks fade in 3–7 days"
+        "Temporary circular bruise-like marks fade in days to 2 weeks"
       ],
       flow: "5 min tissue warm-up · 25 min stationary & gliding cupping · 10 min soothing oil massage",
       caution: "Keep cupped skin warm and covered for 24 hours; avoid cold showers or swimming right after."
@@ -186,7 +186,7 @@ window.NIRVANA_DATA = {
       category: "cupping",
       categoryLabel: "Cupping Therapy",
       title: "Hygienic Wet (Hijama) Cupping",
-      subtitle: "Clinical sterile protocol with strict single-use consumables",
+      subtitle: "Sterile single-use disposable kit protocol after screening",
       image: "assets/images/service-cupping.jpg",
       duration: 50,
       clinicPrice: 1600,
@@ -194,7 +194,7 @@ window.NIRVANA_DATA = {
       homeAvailable: true,
       featured: false,
       practitionerId: "dr-binod",
-      summary: "Performed only after health screening under strict sterile hospital-grade hygiene with single-use disposable cups, blades, gloves, and antiseptic dressings.",
+      summary: "Performed only after health screening under a strict sterile single-use disposable kit protocol (fresh cups, blades, gloves, and antiseptic dressings). Complementary practice only — not a substitute for medical care.",
       benefits: [
         "Fresh sealed disposable kit opened in front of you",
         "Pre-session blood pressure & wellness screening",
@@ -257,7 +257,7 @@ window.NIRVANA_DATA = {
       intro: "Healing continues for 24–48 hours after your visit. These gentle habits maximize relief:",
       steps: [
         { label: "Hydrate generously", detail: "Drink 2–3 extra glasses of warm water or herbal tea across the next 12 hours to support tissue recovery." },
-        { label: "About cupping marks", detail: "Circular pink or plum marks are painless pigment from increased blood flow — not bruises — and naturally fade within 3–7 days." },
+        { label: "About cupping marks", detail: "Circular pink, red, or purple marks are temporary bruise-like discolorations from superficial capillary suction — not toxins or pigment — and typically fade over several days to two weeks. Avoid re-cupping the same area until marks fade." },
         { label: "Keep cupped skin warm", detail: "Wait 6–12 hours before showering with lukewarm water, and keep the area covered from cool wind or AC for 24 hours." },
         { label: "Rest & gentle movement", detail: "Avoid heavy gym lifting, alcohol, or intense heat/sauna on the same day. Light walking is ideal." }
       ]
@@ -305,7 +305,7 @@ window.NIRVANA_DATA = {
     {
       category: "Cupping",
       q: "Do cupping marks hurt, and how long do they last?",
-      a: "Cupping feels like a warm, firm lifting stretch rather than pain. The circular pink or deeper purple marks are caused by stagnant blood rising to the surface as circulation improves — they are rarely sore and fade naturally within 3 to 7 days."
+      a: "Cupping uses suction that can leave temporary circular pink, red, or purple bruise-like marks caused by tiny superficial capillaries breaking beneath the skin — not toxins or stagnant blood. They may feel mildly tender for some people and typically fade over several days to two weeks. Research evidence for cupping's benefits in pain relief remains limited and mixed."
     },
     {
       category: "Booking",
@@ -315,7 +315,7 @@ window.NIRVANA_DATA = {
     {
       category: "Treatment",
       q: "How many sessions will I typically need?",
-      a: "Acute muscle stiffness often responds well in 2–4 sessions. Chronic lower back pain, sciatica, migraines, or frozen shoulder commonly benefit from 6–10 sessions, while post-surgical or stroke rehabilitation follows a weekly milestone plan tailored to your progress."
+      a: "There is no fixed number of sessions for any condition. Your care plan depends on your assessment findings, symptom duration, overall health, and how you respond to treatment and home exercises. Your practitioner will discuss a realistic starting plan and review progress regularly rather than promising a set number of visits."
     },
     {
       category: "Booking",
@@ -326,12 +326,12 @@ window.NIRVANA_DATA = {
 
   finderOptions: {
     concerns: [
-      { id: "back-neck", label: "Back, Neck or Shoulder Pain", recId: "ortho-physio", altId: "integrated-combo", sessions: "4 – 6 sessions", note: "Hands-on spinal mobilization paired with fascia release directly eases stiffness and restores comfortable posture." },
-      { id: "sciatica-nerve", label: "Sciatica, Nerve Pain or Bell's Palsy", recId: "electro-acupuncture", altId: "pain-acupuncture", sessions: "6 – 10 sessions", note: "Gentle nerve-calming acupuncture reduces radiating tingling while physiotherapy supports spinal decompression." },
-      { id: "sports-tight", label: "Tight Muscles, Sports or Trekking Recovery", recId: "dry-fire-cupping", altId: "sports-physio", sessions: "2 – 4 sessions", note: "Myofascial cupping lifts deep knots and flushes post-exertion soreness faster than stretching alone." },
-      { id: "migraine-stress", label: "Migraines, Insomnia or High Stress", recId: "stress-sleep-acu", altId: "pain-acupuncture", sessions: "4 – 8 sessions", note: "Calming meridian acupuncture lowers nervous-system tension and supports steady, restorative sleep." },
-      { id: "post-op-senior", label: "Post-Surgery, Stroke or Senior Mobility", recId: "post-op-neuro", altId: "ortho-physio", sessions: "8 – 12 sessions", note: "Structured, patient-paced balance and strength rehab — ideal in the comfort and safety of home." },
-      { id: "stubborn-all", label: "Multiple Stubborn Issues (Full Reset)", recId: "integrated-combo", altId: "ortho-physio", sessions: "3 – 5 sessions", note: "Our signature 75-minute Nirvana Triad combines all three disciplines so joints, nerves, and fascia recover together." }
+      { id: "back-neck", label: "Back, Neck or Shoulder Pain", recId: "ortho-physio", altId: "integrated-combo", sessions: "Varies by assessment", note: "Hands-on spinal mobilization paired with gentle exercise helps ease stiffness and supports comfortable posture." },
+      { id: "sciatica-nerve", label: "Sciatica, Nerve Pain or Bell's Palsy", recId: "electro-acupuncture", altId: "pain-acupuncture", sessions: "Varies by assessment", note: "Supportive acupuncture may help ease discomfort alongside physician-guided care and physiotherapy movement rehab." },
+      { id: "sports-tight", label: "Tight Muscles, Sports or Trekking Recovery", recId: "dry-fire-cupping", altId: "sports-physio", sessions: "Varies by assessment", note: "Complementary cupping may offer temporary relief for tight muscles alongside active stretching and rehab." },
+      { id: "migraine-stress", label: "Migraines, Insomnia or High Stress", recId: "stress-sleep-acu", altId: "pain-acupuncture", sessions: "Varies by assessment", note: "Calming acupuncture and breathwork are offered as supportive relaxation care alongside your medical advice." },
+      { id: "post-op-senior", label: "Post-Surgery, Stroke or Senior Mobility", recId: "post-op-neuro", altId: "ortho-physio", sessions: "Ongoing milestone plan", note: "Structured, patient-paced balance and strength rehab — ideal in the comfort and safety of home." },
+      { id: "stubborn-all", label: "Multiple Stubborn Issues (Full Reset)", recId: "integrated-combo", altId: "ortho-physio", sessions: "Varies by assessment", note: "Our 75-minute Nirvana Triad combines physiotherapy, acupuncture, and cupping in one calm appointment." }
     ]
   }
 };

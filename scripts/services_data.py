@@ -235,7 +235,7 @@ SERVICES = [
         "faqs": [
             ("Should I stay on strict bed rest for lower back pain?", "Current clinical guidance generally advises avoiding prolonged bed rest beyond a brief acute pause. Gentle, guided movement within comfort helps recovery faster than complete inactivity."),
             ("Can acupuncture be combined with back pain physiotherapy?", "Yes. Many patients with chronic back tightness or sciatica combine orthopedic physiotherapy with sterile acupuncture or glass cupping through our integrated care options."),
-            ("How many sessions are typical for lower back pain?", "Mild acute strains often ease over 2–4 sessions, while persistent sciatica or recurrent disc-related pain commonly benefits from a structured 6–10 session plan plus consistent home exercises.")
+            ("How many sessions are typical for lower back pain?", "The number of sessions varies depending on the cause of your pain, how long symptoms have lasted, overall health, and progress with daily movement and home exercises. We reassess regularly and adjust your care plan rather than prescribing a fixed number of visits.")
         ],
         "related_services": ["orthopedic-physiotherapy", "acupuncture-treatment", "cupping-therapy", "home-visit-physiotherapy"],
         "related_articles": ["causes-and-management-of-lower-back-pain", "home-physiotherapy-vs-clinic-physiotherapy", "when-do-you-need-home-physiotherapy"]
@@ -371,7 +371,7 @@ SERVICES = [
         "service_type": "Acupuncture Therapy",
         "sections": [
             ("How Acupuncture Is Used at Nirvana", [
-                "Acupuncture involves placing ultra-fine, sterile needles at carefully selected points to calm nerve signaling, encourage local microcirculation, and ease persistent muscle tension. Many patients find the 25-minute resting phase deeply relaxing.",
+                "Acupuncture involves placing ultra-fine, sterile needles at selected points as a complementary therapy that some people use to help manage pain, headaches, or muscle tension alongside conventional care. Clinical evidence varies by condition, and many patients find the 25-minute resting phase relaxing.",
                 "We offer three focused options: Classic Pain & Nerve Acupuncture (Rs. 1,100 clinic / Rs. 1,700 home), Electro-Acupuncture Therapy with gentle adjustable micro-pulses (Rs. 1,400 clinic / Rs. 2,000 home), and Calm, Sleep & Digestive Balance sessions (Rs. 1,150 clinic / Rs. 1,750 home)."
             ]),
             ("Strict Sterility & Single-Use Protocol", [
@@ -417,13 +417,13 @@ SERVICES = [
                 "Clinic rate: Rs. 1,600 (50 min) · Home visit rate: Rs. 2,300 + travel fee."
             ]),
             ("Aftercare & Circular Cupping Marks", [
-                "Cupping often leaves harmless circular pink or plum marks caused by increased superficial blood flow beneath tight tissue. These marks are typically painless and fade naturally over 3 to 7 days. Keep the cupped area warm and covered for 24 hours, hydrate generously, and wait 6–12 hours before a lukewarm shower."
+                "Cupping suction can leave temporary circular pink, red, or purple bruise-like marks caused by tiny superficial capillaries breaking under the skin — not toxins or stagnant blood. These marks may feel mildly tender for some people and typically fade over several days to two weeks. Research evidence for cupping's benefits in pain relief remains limited and mixed. Keep the cupped area warm and covered for 24 hours, hydrate generously, wait 6–12 hours before a lukewarm shower, and avoid re-cupping the same skin until marks have faded."
             ])
         ],
         "precautions": "Wet (Hijama) cupping is NOT suitable for people with anemia, bleeding disorders, blood-thinning medications, active fever, skin infections, or during pregnancy. Always disclose your medical history honestly during screening. Do not apply cupping over open wounds, varicose veins, or sunburned/fragile skin.",
         "faqs": [
-            ("Do cupping marks hurt?", "Most people describe cupping as a warm, firm pulling stretch rather than pain. The circular marks fade naturally within 3 to 7 days and are usually not sore."),
-            ("Is wet (Hijama) cupping safe and sterile?", "We follow strict hospital-grade hygiene using fresh single-use disposable cups, blades, gloves, and antiseptic dressings opened in front of every patient, plus pre-session health screening."),
+            ("Do cupping marks hurt?", "Most people describe cupping as a firm pulling sensation, though temporary circular bruise-like marks from superficial capillary suction may feel mildly tender for some people and typically fade over several days to two weeks."),
+            ("Is wet (Hijama) cupping safe and sterile?", "We follow a strict single-use sterile disposable kit protocol — fresh cups, blades, gloves, and antiseptic dressings opened in front of every patient — plus pre-session health screening. Wet cupping still carries risks such as infection, scarring, or bruising, and is not suitable for everyone."),
             ("Can I shower immediately after cupping?", "We recommend waiting 6–12 hours before taking a lukewarm shower, keeping the cupped skin warm and covered from cool wind or AC for 24 hours, and avoiding heavy gym workouts the same day.")
         ],
         "related_services": ["acupuncture-treatment", "sports-injury-rehabilitation", "back-pain-physiotherapy", "naturopathy-services"],
